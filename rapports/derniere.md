@@ -1,26 +1,26 @@
-# Veille du 30/11/2026
+# Veille du 01/12/2026
 
-Cours du 30/11/2026. Calcule le 30/11/2026 a 20:13 (heure de Paris).
+Cours du 01/12/2026. Calcule le 01/12/2026 a 20:14 (heure de Paris).
 
 ## Alertes
 - Aucune.
 
 ## Repartition
-- Patrimoine consolide : 264 412 EUR (AV 27 999 EUR, LIV 37 298 EUR, PEA 66 726 EUR, PEG 132 388 EUR)
-- Actions 65,0 % / defensif 35,0 % ; cible 65,0 % ; ecart +0,0 points
-- MSCI World (WPEA) : -2,7 % depuis son plus haut 1 an
-- Les trois ETF du versement, ecart au plus haut 1 an / performance 1 an : MSCI World (WPEA) -2,7 % / +15,8 % ; MSCI Europe (PCEU) -3,0 % / +14,1 % ; Asie emergente (PAASI) -14,5 % / +22,7 %
-- Emergents : 7,6 % de la poche actions (cible 10,0 %)
-- Europe, toutes sources (MSCI World compris) : 22,9 % de la poche actions, 39 328 EUR (cible 30,0 %, atteinte par les versements sur PCEU)
+- Patrimoine consolide : 265 084 EUR (AV 27 999 EUR, LIV 37 324 EUR, PEA 67 440 EUR, PEG 132 320 EUR)
+- Actions 65,1 % / defensif 34,9 % ; cible 65,0 % ; ecart +0,1 points
+- MSCI World (WPEA) : -1,8 % depuis son plus haut 1 an
+- Les trois ETF du versement, ecart au plus haut 1 an / performance 1 an : MSCI World (WPEA) -1,8 % / +16,9 % ; MSCI Europe (PCEU) -2,1 % / +15,2 % ; Asie emergente (PAASI) -13,2 % / +24,5 %
+- Emergents : 7,7 % de la poche actions (cible 10,0 %)
+- Europe, toutes sources (MSCI World compris) : 22,8 % de la poche actions, 39 374 EUR (cible 30,0 %, atteinte par les versements sur PCEU)
 - dont ETF Europe (PCEU) : 0,0 % de la poche actions (0 EUR)
 - Assurance vie : unites de compte 35,2 % (fourchette 32,0 % - 35,0 %)
 - PEA : environ 66 602 EUR verses sur 150 000 EUR (approximatif : ancrages du 16/06/2026)
 
 ## Lignes individuelles (6,7 % de la poche actions)
-- Airbus (PEG) : 4 262 EUR, 1,6 % du patrimoine, jour -1,1 %
-- ASML (PEA) : 3 666 EUR, 1,4 % du patrimoine, jour +2,0 %
-- Air Liquide (PEA) : 2 307 EUR, 0,9 % du patrimoine, jour +0,2 %
-- GENFIT (PEA) : 1 310 EUR, 0,5 % du patrimoine, jour -0,7 %
+- Airbus (PEG) : 4 194 EUR, 1,6 % du patrimoine, jour -1,6 %
+- ASML (PEA) : 3 649 EUR, 1,4 % du patrimoine, jour -0,5 %
+- Air Liquide (PEA) : 2 304 EUR, 0,9 % du patrimoine, jour -0,1 %
+- GENFIT (PEA) : 1 375 EUR, 0,5 % du patrimoine, jour +4,9 %
 
 ## Bonnes affaires candidates (13)
 - BE Semiconductor (BESI.AS) : -55,3 % depuis le plus haut 6 mois ; dernier choc le 2026-11-05 (25 jours) ; tresorerie nette, marge 40,5 %, rentabilite 56,8 % ; PER 39,5, PER attendu 22,0, dividende 1,1 % ; delai non atteint
@@ -39,6 +39,6 @@ Cours du 30/11/2026. Calcule le 30/11/2026 a 20:13 (heure de Paris).
 
 ## Signaux de fond
 - Inflation zone euro : n.d. (2025-12, perime)
-- Matieres premieres (EXXY.DE) : 6 mois +3,7 %, 12 mois +27,0 % -> signal eteint (0 seances)
-- Emergents moins monde, 12 mois : +7,0 % -> signal neutre (0 seances)
-- Euro / dollar, 6 mois : -6,2 %
+- Matieres premieres (EXXY.DE) : 6 mois +5,8 %, 12 mois +29,9 % -> signal eteint (0 seances)
+- Emergents moins monde, 12 mois : +7,5 % -> signal neutre (0 seances)
+- Euro / dollar, 6 mois : -5,7 %
