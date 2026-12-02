@@ -51,10 +51,25 @@ JOUR = AUJ.isoformat()
 DOSSIER = "rapports"
 URL_ZE = "https://raw.githubusercontent.com/guermeurdaniel-cpu/telemesure-zone-euro/main/"
 CHART = "https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range={rng}&interval=1d"
-URL_INFLATION = ("https://data-api.ecb.europa.eu/service/data/ICP/M.U2.N.000000.4.ANR"
-                 "?lastNObservations=1&format=jsondata")
-URL_INFLATION_EUROSTAT = ("https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/"
-                          "prc_hicp_manr?format=JSON&geo=EA&coicop=CP00&lastTimePeriod=1")
+# Inflation zone euro (IPCH, glissement annuel). Corrige le 02/12/2026 : depuis
+# janvier 2026 (passage a la nomenclature ECOICOP 2 et entree de la Bulgarie),
+# Eurostat ne met plus a jour prc_hicp_manr (arrete a 2025-12) ni la BCE son jeu
+# ICP. Le script lisait ces series figees et voyait l inflation "perimee" depuis
+# des mois, ce qui eteignait a tort le signal matieres premieres.
+# Sources essayees dans l ordre ; on garde le mois le plus recent. Les deux
+# anciennes restent en dernier recours, sans risque : elles sont figees en 2025.
+EUROSTAT_API = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/"
+BCE_API = "https://data-api.ecb.europa.eu/service/data/"
+SOURCES_INFLATION = [
+    ("Eurostat", EUROSTAT_API + "prc_hicp_minr?format=JSON&geo=EA&coicop18=TOTAL&unit=RCH_A&lastTimePeriod=1"),
+    ("Eurostat EA21", EUROSTAT_API + "prc_hicp_minr?format=JSON&geo=EA21&coicop18=TOTAL&unit=RCH_A&lastTimePeriod=1"),
+    ("BCE", BCE_API + "HICP/M.U2.N.000000.4D0.ANR?lastNObservations=1&format=jsondata"),
+    ("Eurostat ancien", EUROSTAT_API + "prc_hicp_manr?format=JSON&geo=EA&coicop=CP00&lastTimePeriod=1"),
+    ("BCE ancien", BCE_API + "ICP/M.U2.N.000000.4.ANR?lastNObservations=1&format=jsondata"),
+]
+# Retard normal : le chiffre du mois M sort (estimation rapide) vers le 1er du
+# mois M+1. Au-dela de 2 mois d ecart, la donnee est perimee : la source est cassee.
+INFLATION_RETARD_MAX = 2
 SYM_MONDE, SYM_EM, SYM_MP, SYM_CHANGE = "WPEA.PA", "PAASI.PA", "EXXY.DE", "EURUSD=X"
 SYM_EU = "PCEU.PA"
 PERSISTANCE = 20   # jours de bourse pour qu un signal de fond soit "confirme"
@@ -102,36 +117,65 @@ def lire_json_url(url):
         return json.loads(r.read().decode("utf-8"))
 
 
-def inflation_zone_euro():
-    """(valeur en %, mois) de l IPCH zone euro en glissement annuel, ou (None, None).
-    Deux sources (Eurostat, BCE) : on garde le mois le plus recent. Une donnee de
-    plus de 3 mois est jugee perimee et ecartee."""
-    trouves = []
-    try:
-        d = lire_json_url(URL_INFLATION_EUROSTAT)
-        idx = d["dimension"]["time"]["category"]["index"]
-        mois = max(idx, key=lambda k: idx[k])
+def retard_mois(mois):
+    """Ecart en mois entre aujourd hui et un mois 'AAAA-MM'."""
+    return (AUJ.year - int(mois[:4])) * 12 + AUJ.month - int(mois[5:7])
+
+
+def _lire_eurostat(d):
+    """Derniere valeur d une reponse JSON-stat d Eurostat (une seule serie)."""
+    idx = d["dimension"]["time"]["category"]["index"]
+    for mois in sorted(idx, key=lambda k: idx[k], reverse=True):
         v = d["value"].get(str(idx[mois]))
         if v is not None:
-            trouves.append((mois, float(v), "Eurostat"))
-    except Exception as e:
-        print("  Inflation Eurostat KO : %s" % e)
-    try:
-        d = lire_json_url(URL_INFLATION)
-        serie = list(d["dataSets"][0]["series"].values())[0]["observations"]
-        cle = sorted(serie.keys(), key=int)[-1]
-        mois = d["structure"]["dimensions"]["observation"][0]["values"][int(cle)]["id"]
-        trouves.append((mois, float(serie[cle][0]), "BCE"))
-    except Exception as e:
-        print("  Inflation BCE KO : %s" % e)
-    if not trouves:
-        return None, None
-    mois, v, src = max(trouves)
-    a, m = int(mois[:4]), int(mois[5:7])
-    if (AUJ.year - a) * 12 + AUJ.month - m > 3:
+            return mois.replace("M", "-"), float(v)   # "2026M11" ou "2026-11"
+    raise ValueError("aucune valeur")
+
+
+def _lire_bce(d):
+    """Derniere valeur d une reponse SDMX-JSON de la BCE."""
+    serie = list(d["dataSets"][0]["series"].values())[0]["observations"]
+    cle = sorted(serie.keys(), key=int)[-1]
+    mois = d["structure"]["dimensions"]["observation"][0]["values"][int(cle)]["id"]
+    return mois, float(serie[cle][0])
+
+
+def inflation_zone_euro(hist):
+    """IPCH zone euro, glissement annuel. Renvoie un dict :
+      valeur, mois, source  -> dernier chiffre utilisable (valeur None si aucun) ;
+      direct                -> True si lu aujourd hui a une source a jour ;
+      pannes                -> liste des sources en echec ou figees, pour le rapport.
+    Si aucune source n est a jour, reprend le dernier chiffre de signaux.csv
+    tant qu il n est pas perime : une panne passagere d Eurostat ou de la BCE ne
+    doit pas eteindre le signal matieres premieres."""
+    trouves, pannes = [], []
+    for nom, url in SOURCES_INFLATION:
+        try:
+            d = lire_json_url(url)
+            mois, v = (_lire_eurostat if nom.startswith("Eurostat") else _lire_bce)(d)
+            trouves.append((mois, v, nom))
+            if retard_mois(mois) > INFLATION_RETARD_MAX and "ancien" not in nom:
+                pannes.append("%s figee a %s" % (nom, mois))
+        except Exception as e:
+            print("  Inflation %s KO : %s" % (nom, e))
+            if "ancien" not in nom:
+                pannes.append("%s injoignable" % nom)
+    if trouves:
+        # Mois le plus recent ; a egalite, la premiere source de la liste.
+        mois, v, src = max(trouves, key=lambda t: t[0])
+        if retard_mois(mois) <= INFLATION_RETARD_MAX:
+            return dict(valeur=v, mois=mois, source=src, direct=True, pannes=pannes)
         print("  Inflation perimee (%s, %s)" % (mois, src))
-        return None, "%s, perime" % mois
-    return v, "%s, %s" % (mois, src)
+    # Repli : dernier chiffre connu de l historique, s il est encore a jour.
+    for r in reversed(hist):
+        m, v = r.get("inflation_mois") or "", r.get("inflation") or ""
+        if m and v:
+            if retard_mois(m) <= INFLATION_RETARD_MAX:
+                return dict(valeur=float(v), mois=m, source="repris du %s" % r["date"],
+                            direct=False, pannes=pannes)
+            break
+    return dict(valeur=None, mois=max(t[0] for t in trouves) if trouves else None, source=None,
+                direct=False, pannes=pannes)
 
 
 def perf(pts, jours_bourse):
@@ -270,7 +314,8 @@ def candidats(cib):
 #  Historique des signaux
 # ----------------------------------------------------------------------------
 CHAMPS = ["date", "part_actions", "cible", "palier", "baisse_monde", "part_em",
-          "uc_av", "sig_mp", "sig_em", "inflation", "nb_candidats"]
+          "uc_av", "sig_mp", "sig_em", "inflation", "nb_candidats", "inflation_mois",
+          "inflation_src"]
 
 
 def lire_historique():
@@ -523,10 +568,29 @@ def main():
                   f, ensure_ascii=False, indent=1)
 
     # --- 6. Signaux de fond
-    infl, infl_mois = inflation_zone_euro()
+    inf = inflation_zone_euro(hist)
+    infl = inf["valeur"]
     mp = series[SYM_MP]
     mp6, mp12 = perf(mp, 126), perf(mp, 250)
-    sig_mp = int(infl is not None and infl > 3.0 and (mp6 or 0) > 0 and (mp12 or 0) > 0)
+    if infl is not None:
+        sig_mp = int(infl > 3.0 and (mp6 or 0) > 0 and (mp12 or 0) > 0)
+        sig_mp_reporte = False
+    else:
+        # Inflation inconnue : on ne remet pas le compteur a zero sur une panne de
+        # source, on reporte l etat de la veille (et on le dit dans le rapport).
+        prec = hist[-1].get("sig_mp") if hist else "0"
+        sig_mp = 1 if prec == "1" and (mp6 or 0) > 0 and (mp12 or 0) > 0 else 0
+        sig_mp_reporte = True
+    if not inf["direct"]:
+        # Panne de source : alerte le premier jour (la veille etait lue en direct),
+        # puis chaque lundi tant qu elle dure, pour ne pas saturer Telegram.
+        premier_jour = bool(hist and hist[-1].get("inflation_src") == "direct")
+        if premier_jour or AUJ.weekday() == 0:
+            alertes.append("Inflation zone euro : aucune source a jour (%s). %s Verifier "
+                           "SOURCES_INFLATION dans veille.py."
+                           % ("; ".join(inf["pannes"]) or "rien de lisible",
+                              "Chiffre repris : %s %%, %s." % (("%.1f" % infl).replace(".", ","), inf["source"])
+                              if infl is not None else "Signal matieres premieres reporte de la veille."))
     em12, monde12 = perf(series[SYM_EM], 250), perf(monde, 250)
     ecart_em = (em12 - monde12) if (em12 is not None and monde12 is not None) else None
     sig_em = 0 if ecart_em is None else (1 if ecart_em > 0.10 else (-1 if ecart_em < -0.10 else 0))
@@ -552,7 +616,9 @@ def main():
         date=JOUR, part_actions="%.4f" % part_act, cible="%.2f" % cible, palier=palier,
         baisse_monde="" if baisse_monde is None else "%.4f" % baisse_monde,
         part_em="%.4f" % part_em, uc_av="%.4f" % uc_av, sig_mp=sig_mp, sig_em=sig_em,
-        inflation="" if infl is None else "%.2f" % infl, nb_candidats=len(cand)))
+        inflation="" if infl is None else "%.2f" % infl, nb_candidats=len(cand),
+        inflation_mois=inf["mois"] if infl is not None else "",
+        inflation_src="" if infl is None else ("direct" if inf["direct"] else "repris")))
 
     # --- Rapport
     env_tot = {}
@@ -616,9 +682,17 @@ def main():
                  "dans telemesure-zone-euro)." % sans_fiche)
     r.append("")
     r.append("## Signaux de fond")
-    r.append("- Inflation zone euro : %s (%s)" % (("%.1f %%" % infl).replace(".", ",") if infl is not None else "n.d.", infl_mois or "n.d."))
-    r.append("- Matieres premieres (EXXY.DE) : 6 mois %s, 12 mois %s -> signal %s (%d seances)"
-             % (pc(mp6, True), pc(mp12, True), "allume" if sig_mp else "eteint", n_mp))
+    if infl is not None:
+        r.append("- Inflation zone euro : %s (%s, %s)" % (("%.1f %%" % infl).replace(".", ","),
+                                                         inf["mois"], inf["source"]))
+    else:
+        r.append("- Inflation zone euro : n.d. (%s)" % (("derniere donnee %s, perimee" % inf["mois"])
+                                                       if inf["mois"] else "aucune source lisible"))
+    if inf["pannes"]:
+        r.append("- Sources d inflation en defaut : %s" % "; ".join(inf["pannes"]))
+    r.append("- Matieres premieres (EXXY.DE) : 6 mois %s, 12 mois %s -> signal %s (%d seances sur %d)%s"
+             % (pc(mp6, True), pc(mp12, True), "allume" if sig_mp else "eteint", n_mp, PERSISTANCE,
+                " ; inflation inconnue, etat de la veille reporte" if sig_mp_reporte else ""))
     r.append("- Emergents moins monde, 12 mois : %s -> signal %s (%d seances)"
              % (pc(ecart_em, True), {1: "surperformance", -1: "sous-performance", 0: "neutre"}[sig_em], n_em))
     r.append("- Euro / dollar, 6 mois : %s" % pc(chg6, True))
@@ -654,7 +728,7 @@ def main():
                        % (pc(part_act), pc(cible),
                           pc(-baisse_monde if baisse_monde is not None else None, True))))
         if alertes:
-            blocs.append("<b>Alertes</b>\n" + "\n".join("\u2022 " + e(a) for a in alertes))
+            blocs.append("<b>Alertes</b>\n" + "\n".join("• " + e(a) for a in alertes))
         if tab:
             blocs.append("<b>\U0001F50E Bonnes affaires achetables</b>\n<pre>"
                          + e("\n".join(tab)) + "</pre>\n"
