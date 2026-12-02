@@ -1,6 +1,6 @@
 # Veille du 02/12/2026
 
-Cours du 02/12/2026. Calcule le 02/12/2026 a 20:17 (heure de Paris).
+Cours du 02/12/2026. Calcule le 02/12/2026 a 21:22 (heure de Paris).
 
 ## Alertes
 - Aucune.
@@ -38,7 +38,7 @@ Cours du 02/12/2026. Calcule le 02/12/2026 a 20:17 (heure de Paris).
 - Wavestone (WAVE.PA) : -25,8 % depuis le plus haut 6 mois ; dernier choc le 2026-09-10 (81 jours) ; tresorerie nette, marge 12,5 %, rentabilite 12,3 % ; PER 10,6, PER attendu 8,7, dividende 1,4 % ; delai atteint
 
 ## Signaux de fond
-- Inflation zone euro : n.d. (2025-12, perime)
-- Matieres premieres (EXXY.DE) : 6 mois +7,6 %, 12 mois +28,2 % -> signal eteint (0 seances)
+- Inflation zone euro : 3,7 % (2026-11, Eurostat)
+- Matieres premieres (EXXY.DE) : 6 mois +7,6 %, 12 mois +28,2 % -> signal allume (4 seances sur 20)
 - Emergents moins monde, 12 mois : +6,2 % -> signal neutre (0 seances)
 - Euro / dollar, 6 mois : -6,0 %
