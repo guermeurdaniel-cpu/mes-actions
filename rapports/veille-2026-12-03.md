@@ -1,26 +1,33 @@
 # Veille du 03/12/2026
 
-Cours du 01/12/2026 (perimes). Calcule le 03/12/2026 a 09:05 (heure de Paris).
+Cours du 01/12/2026 (perimes). Calcule le 03/12/2026 a 09:16 (heure de Paris).
 
 ## Alertes
 - Aucune.
 
 ## Repartition
-- Patrimoine consolide : 266 315 EUR (AV 28 001 EUR, LIV 37 324 EUR, PEA 67 440 EUR, PEG 133 550 EUR)
-- Actions 65,2 % / defensif 34,8 % ; cible 65,0 % ; ecart +0,2 points
+- Patrimoine consolide : 266 730 EUR (AV 28 001 EUR, LIV 37 324 EUR, PEA 67 593 EUR, PEG 133 811 EUR)
+- Actions 65,3 % / defensif 34,7 % ; cible 65,0 % ; ecart +0,3 points
 - MSCI World (WPEA) : -1,8 % depuis son plus haut 1 an
 - Les trois ETF du versement, ecart au plus haut 1 an / performance 1 an : MSCI World (WPEA) -1,8 % / +16,9 % ; MSCI Europe (PCEU) -2,1 % / +15,2 % ; Emergents (PAEEM) -9,8 % / +21,7 %
 - Emergents : 7,6 % de la poche actions (cible 10,0 %)
-- Europe, toutes sources (MSCI World compris) : 22,8 % de la poche actions, 39 581 EUR (cible 30,0 %, atteinte par les versements sur PCEU)
+- Europe, toutes sources (MSCI World compris) : 23,0 % de la poche actions, 39 995 EUR (cible 30,0 %, atteinte par les versements sur PCEU)
 - dont ETF Europe (PCEU) : 0,0 % de la poche actions (0 EUR)
 - Assurance vie : unites de compte 35,2 % (fourchette 32,0 % - 35,0 %)
 - PEA : environ 66 602 EUR verses sur 150 000 EUR (approximatif : ancrages du 16/06/2026)
 
-## Lignes individuelles (6,6 % de la poche actions)
-- Airbus (PEG) : 4 194 EUR, 1,6 % du patrimoine, jour -1,6 %
-- ASML (PEA) : 3 649 EUR, 1,4 % du patrimoine, jour -0,5 %
-- Air Liquide (PEA) : 2 304 EUR, 0,9 % du patrimoine, jour -0,1 %
-- GENFIT (PEA) : 1 375 EUR, 0,5 % du patrimoine, jour +4,9 %
+## Lignes individuelles (6,9 % de la poche actions)
+- Airbus (PEG) : 4 455 EUR, 1,7 % du patrimoine, jour +6,2 %
+- ASML (PEA) : 3 703 EUR, 1,4 % du patrimoine, jour +1,5 %
+- Air Liquide (PEA) : 2 315 EUR, 0,9 % du patrimoine, jour +0,4 %
+- GENFIT (PEA) : 1 464 EUR, 0,5 % du patrimoine, jour +6,5 %
+
+## Temoin de la poche bonnes affaires (contre WPEA, 3 ans glissants)
+- Poche (hors PEG) : 7 481 EUR, temoin WPEA 8 004 EUR, ecart -6,7 points sur 7 774 EUR engages, depuis le 16/06/2026 (fermeture si ecart sous -10,0 points sur 3 ans glissants)
+- ASML (PEA) : 3 703 EUR, temoin WPEA 4 876 EUR, ecart -25,2 points depuis le 16/06/2026
+- Air Liquide (PEA) : 2 315 EUR, temoin WPEA 2 124 EUR, ecart +9,1 points depuis le 07/08/2026
+- Airbus (PEG) : 4 455 EUR, temoin WPEA 4 635 EUR, ecart -4,0 points depuis le 01/08/2026 (hors poche)
+- GENFIT (PEA) : 1 464 EUR, temoin WPEA 1 005 EUR, ecart +45,5 points depuis le 19/10/2026
 
 ## Bonnes affaires candidates (12)
 - BE Semiconductor (BESI.AS) : cours 146,7 ; -54,2 % depuis le plus haut 6 mois ; dernier choc le 2026-11-05 (26 jours) ; tresorerie nette, marge 40,5 %, rentabilite 56,8 % ; PER 40,4, PER attendu 22,4, dividende 1,1 % ; delai non atteint
