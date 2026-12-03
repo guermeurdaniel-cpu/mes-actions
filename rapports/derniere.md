@@ -1,6 +1,6 @@
 # Veille du 03/12/2026
 
-Cours du 01/12/2026 (perimes). Calcule le 03/12/2026 a 09:03 (heure de Paris).
+Cours du 01/12/2026 (perimes). Calcule le 03/12/2026 a 09:05 (heure de Paris).
 
 ## Alertes
 - Aucune.
@@ -9,7 +9,7 @@ Cours du 01/12/2026 (perimes). Calcule le 03/12/2026 a 09:03 (heure de Paris).
 - Patrimoine consolide : 266 315 EUR (AV 28 001 EUR, LIV 37 324 EUR, PEA 67 440 EUR, PEG 133 550 EUR)
 - Actions 65,2 % / defensif 34,8 % ; cible 65,0 % ; ecart +0,2 points
 - MSCI World (WPEA) : -1,8 % depuis son plus haut 1 an
-- Les trois ETF du versement, ecart au plus haut 1 an / performance 1 an : MSCI World (WPEA) -1,8 % / +16,9 % ; MSCI Europe (PCEU) -2,1 % / +15,2 % ; Asie emergente (PAASI) -13,2 % / +24,5 %
+- Les trois ETF du versement, ecart au plus haut 1 an / performance 1 an : MSCI World (WPEA) -1,8 % / +16,9 % ; MSCI Europe (PCEU) -2,1 % / +15,2 % ; Emergents (PAEEM) -9,8 % / +21,7 %
 - Emergents : 7,6 % de la poche actions (cible 10,0 %)
 - Europe, toutes sources (MSCI World compris) : 22,8 % de la poche actions, 39 581 EUR (cible 30,0 %, atteinte par les versements sur PCEU)
 - dont ETF Europe (PCEU) : 0,0 % de la poche actions (0 EUR)
@@ -23,25 +23,30 @@ Cours du 01/12/2026 (perimes). Calcule le 03/12/2026 a 09:03 (heure de Paris).
 - GENFIT (PEA) : 1 375 EUR, 0,5 % du patrimoine, jour +4,9 %
 
 ## Bonnes affaires candidates (12)
-- BE Semiconductor (BESI.AS) : -54,2 % depuis le plus haut 6 mois ; dernier choc le 2026-11-05 (26 jours) ; tresorerie nette, marge 40,5 %, rentabilite 56,8 % ; PER 40,4, PER attendu 22,4, dividende 1,1 % ; delai non atteint
-- ASM International (ASM.AS) : -40,6 % depuis le plus haut 6 mois ; dernier choc le 2026-11-26 (5 jours) ; tresorerie nette, marge 31,2 %, rentabilite 23,5 % ; PER 31,6, PER attendu 18,5, dividende 0,5 % ; delai non atteint
-- Rheinmetall (RHM.DE) : -37,2 % depuis le plus haut 6 mois ; dernier choc le 2026-11-17 (14 jours) ; dette/EBITDA 1,2, marge 16,9 %, rentabilite 26,7 % ; PER 27,0, PER attendu 16,4, dividende 1,5 % ; delai non atteint
-- Vallourec (VK.PA) : -35,3 % depuis le plus haut 6 mois ; dernier choc le 2026-11-26 (5 jours) ; dette/EBITDA 0,2, marge 14,8 %, rentabilite 12,7 % ; PER 14,6, PER attendu 9,4, dividende 0,0 % ; delai non atteint
-- Melexis (MELE.BR) : -32,4 % depuis le plus haut 6 mois ; dernier choc le 2026-10-15 (47 jours) ; dette/EBITDA 1,0, marge 16,9 %, rentabilite 21,6 % ; PER 21,4, PER attendu 14,8, dividende 6,5 % ; delai atteint
-- Neste (NESTE.HE) : -31,9 % depuis le plus haut 6 mois ; dernier choc le 2026-11-25 (6 jours) ; dette/EBITDA 0,7, marge 14,1 %, rentabilite 29,3 % ; PER 7,7, PER attendu 8,3, dividende 0,8 % ; delai non atteint
-- ASML (ASML.AS) : -29,2 % depuis le plus haut 6 mois ; dernier choc le 2026-11-25 (6 jours) ; tresorerie nette, marge 38,6 %, rentabilite 65,6 % ; PER 34,8, PER attendu 21,4, dividende 0,6 % ; delai non atteint ; deja en portefeuille
-- Moncler (MONC.MI) : -29,1 % depuis le plus haut 6 mois ; dernier choc le 2026-11-20 (11 jours) ; dette/EBITDA 0,1, marge 29,0 %, rentabilite 18,1 % ; PER 16,9, PER attendu 15,9, dividende 3,5 % ; delai non atteint
-- Hermès (RMS.PA) : -27,4 % depuis le plus haut 6 mois ; dernier choc le 2026-07-29 (125 jours) ; tresorerie nette, marge 41,8 %, rentabilite 25,5 % ; PER 29,8, PER attendu 26,7, dividende 1,4 % ; delai atteint
-- Equasens (EQS.PA) : -26,9 % depuis le plus haut 6 mois ; dernier choc le 2026-10-05 (57 jours) ; dette/EBITDA 0,0, marge 20,5 %, rentabilite 17,2 % ; PER 10,7, PER attendu 8,5, dividende 5,1 % ; delai atteint
-- Siemens Energy (ENR.DE) : -26,0 % depuis le plus haut 6 mois ; dernier choc le 2026-11-25 (6 jours) ; tresorerie nette, marge 11,5 %, rentabilite 36,9 % ; PER 28,9, PER attendu 14,2, dividende 0,6 % ; delai non atteint
-- Schneider Electric (SU.PA) : -26,0 % depuis le plus haut 6 mois ; dernier choc le 2026-10-09 (53 jours) ; dette/EBITDA 1,9, marge 17,9 %, rentabilite 18,6 % ; PER 27,7, PER attendu 18,3, dividende 1,8 % ; delai atteint
+- BE Semiconductor (BESI.AS) : cours 146,7 ; -54,2 % depuis le plus haut 6 mois ; dernier choc le 2026-11-05 (26 jours) ; tresorerie nette, marge 40,5 %, rentabilite 56,8 % ; PER 40,4, PER attendu 22,4, dividende 1,1 % ; delai non atteint
+- ASM International (ASM.AS) : cours 640,8 ; -40,6 % depuis le plus haut 6 mois ; dernier choc le 2026-11-26 (5 jours) ; tresorerie nette, marge 31,2 %, rentabilite 23,5 % ; PER 31,6, PER attendu 18,5, dividende 0,5 % ; delai non atteint
+- Rheinmetall (RHM.DE) : cours 766,2 ; -37,2 % depuis le plus haut 6 mois ; dernier choc le 2026-11-17 (14 jours) ; dette/EBITDA 1,2, marge 16,9 %, rentabilite 26,7 % ; PER 27,0, PER attendu 16,4, dividende 1,5 % ; delai non atteint
+- Vallourec (VK.PA) : cours 15,9 ; -35,3 % depuis le plus haut 6 mois ; dernier choc le 2026-11-26 (5 jours) ; dette/EBITDA 0,2, marge 14,8 %, rentabilite 12,7 % ; PER 14,6, PER attendu 9,4, dividende 0,0 % ; delai non atteint
+- Melexis (MELE.BR) : cours 56,8 ; -32,4 % depuis le plus haut 6 mois ; dernier choc le 2026-10-15 (47 jours) ; dette/EBITDA 1,0, marge 16,9 %, rentabilite 21,6 % ; PER 21,4, PER attendu 14,8, dividende 6,5 % ; delai atteint
+- Neste (NESTE.HE) : cours 24,4 ; -31,9 % depuis le plus haut 6 mois ; dernier choc le 2026-11-25 (6 jours) ; dette/EBITDA 0,7, marge 14,1 %, rentabilite 29,3 % ; PER 7,7, PER attendu 8,3, dividende 0,8 % ; delai non atteint
+- ASML (ASML.AS) : cours 1216,2 ; -29,2 % depuis le plus haut 6 mois ; dernier choc le 2026-11-25 (6 jours) ; tresorerie nette, marge 38,6 %, rentabilite 65,6 % ; PER 34,8, PER attendu 21,4, dividende 0,6 % ; delai non atteint ; deja en portefeuille
+- Moncler (MONC.MI) : cours 39,7 ; -29,1 % depuis le plus haut 6 mois ; dernier choc le 2026-11-20 (11 jours) ; dette/EBITDA 0,1, marge 29,0 %, rentabilite 18,1 % ; PER 16,9, PER attendu 15,9, dividende 3,5 % ; delai non atteint
+- Hermès (RMS.PA) : cours 1279,5 ; -27,4 % depuis le plus haut 6 mois ; dernier choc le 2026-07-29 (125 jours) ; tresorerie nette, marge 41,8 %, rentabilite 25,5 % ; PER 29,8, PER attendu 26,7, dividende 1,4 % ; delai atteint
+- Equasens (EQS.PA) : cours 27,6 ; -26,9 % depuis le plus haut 6 mois ; dernier choc le 2026-10-05 (57 jours) ; dette/EBITDA 0,0, marge 20,5 %, rentabilite 17,2 % ; PER 10,7, PER attendu 8,5, dividende 5,1 % ; delai atteint
+- Siemens Energy (ENR.DE) : cours 126,1 ; -26,0 % depuis le plus haut 6 mois ; dernier choc le 2026-11-25 (6 jours) ; tresorerie nette, marge 11,5 %, rentabilite 36,9 % ; PER 28,9, PER attendu 14,2, dividende 0,6 % ; delai non atteint
+- Schneider Electric (SU.PA) : cours 230,2 ; -26,0 % depuis le plus haut 6 mois ; dernier choc le 2026-10-09 (53 jours) ; dette/EBITDA 1,9, marge 17,9 %, rentabilite 18,6 % ; PER 27,7, PER attendu 18,3, dividende 1,8 % ; delai atteint
 
 ## Signaux de fond
-- Inflation zone euro : 3,7 % (2026-11, Eurostat)
-- Sources d inflation en defaut : BCE injoignable
-- Matieres premieres (EXXY.DE) : 6 mois +5,8 %, 12 mois +29,9 % -> signal allume (5 seances sur 20)
-- Emergents moins monde, 12 mois : +7,6 % -> signal neutre (0 seances)
+- Inflation zone euro (information) : 3,7 % (2026-11, Eurostat)
+- Emergents (PAEEM) moins monde, 12 mois : +4,8 % -> signal neutre (0 seances)
 - Euro / dollar, 6 mois : -6,2 %
+
+## Journal des avis (bonnes affaires)
+- 2026-12-02 Hermès (acheter) : cours indisponible
+- 2026-12-02 Melexis (attendre) : cours indisponible
+- 2026-12-02 Schneider Electric (eviter) : cours indisponible
+- 2026-12-02 Equasens (eviter) : cours indisponible
+- 2026-12-02 Wavestone (eviter) : cours indisponible
 
 ## Donnees manquantes
 - cours Yahoo du 01/12/2026, pas du jour : variations du jour non fiables, alertes de mouvement et Telegram suspendus
