@@ -1,0 +1,9 @@
+Lancement du 2026-12-03T20:50Z
+  F-score : 90 valeurs rafraichies
+Traceback (most recent call last):
+  File "/home/runner/work/mes-actions/mes-actions/bonnes_affaires.py", line 383, in <module>
+    main()
+  File "/home/runner/work/mes-actions/mes-actions/bonnes_affaires.py", line 358, in main
+    pe = fi.get("forwardPE") if (fi.get("forwardPE") or 0) > 0 else fi.get("trailingPE")
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: '>' not supported between instances of 'str' and 'int'
