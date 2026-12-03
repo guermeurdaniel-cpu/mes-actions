@@ -228,6 +228,15 @@ def rang_pct(valeurs):
     return out
 
 
+def num(x):
+    """Nombre fini ou None (les fiches contiennent parfois du texte, « Infinity »...)."""
+    try:
+        v = float(x)
+    except (TypeError, ValueError):
+        return None
+    return v if math.isfinite(v) else None
+
+
 def moyenne(xs):
     xs = [x for x in xs if x is not None]
     return sum(xs) / len(xs) if xs else None
@@ -246,7 +255,9 @@ def noter(lignes, cib):
         l["tendance"] = r_mom[i]
         l["score"] = moyenne([l["valeur"], l["qualite"], l["tendance"]]) if None not in (l["valeur"], l["qualite"], l["tendance"]) else None
         motifs = []
-        if (l.get("capi") or 0) < cib.get("ba_capi_min", CAPI_MIN):
+        if l.get("capi") is None:
+            motifs.append("capitalisation inconnue")
+        elif l["capi"] < cib.get("ba_capi_min", CAPI_MIN):
             motifs.append("capitalisation < 1 Md")
         if l.get("levier") is None or l["levier"] >= cib.get("ba_dette_ebitda_max", 2.5):
             motifs.append("dette")
@@ -354,14 +365,14 @@ def main():
         if not m:
             sans_cours += 1
             continue
-        fi = fiches.get(tk) or {}
+        fi = dict((k, num(v)) for k, v in (fiches.get(tk) or {}).items() if k not in ("sector", "industry", "currency", "shortName"))
         pe = fi.get("forwardPE") if (fi.get("forwardPE") or 0) > 0 else fi.get("trailingPE")
         capi, fcf, ebitda = fi.get("marketCap"), fi.get("freeCashflow"), fi.get("ebitda")
         levier = ((fi.get("totalDebt") or 0) - (fi.get("totalCash") or 0)) / ebitda if (ebitda or 0) > 0 else None
         m.update(tk=tk, nom=nom, per=pe if (pe or 0) > 0 else None, ey=(1 / pe) if (pe or 0) > 0 else None,
                  capi=capi, fcf=fcf, fcfy=(fcf / capi) if (fcf is not None and capi) else None,
                  roe=fi.get("returnOnEquity"), marge=fi.get("operatingMargins"), levier=levier,
-                 fscore=(cache.get(tk) or {}).get("score"))
+                 fscore=num((cache.get(tk) or {}).get("score")))
         lignes.append(m)
         time.sleep(0.2)
     noter(lignes, cib)
