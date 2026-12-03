@@ -1,68 +1,39 @@
 # =============================================================================
-#  CIBLES ET SEUILS CHIFFRES DE LA STRATEGIE
+#  CIBLES ET SEUILS CHIFFRES DE LA STRATEGIE (version simplifiee du 03/12/2026)
 # =============================================================================
-#  Lu par la page « Mes valeurs » (index.html) et par Claude (veille.py retire
-#  le 03/12/2026). Le texte complet de la strategie est dans regles.md.
+#  Lu par la page « Mes valeurs » (index.html), par bonnes_affaires.py et par
+#  Claude. Le texte complet de la strategie est dans regles.md.
 #  Format : nom = valeur   (virgule ou point decimal ; # = commentaire)
-#  A ne modifier qu une fois par an, ou par la revue mensuelle si une regle
-#  de regles.md l autorise.
+#  A ne modifier qu a une revue mensuelle, avec l accord de Daniel.
 # -----------------------------------------------------------------------------
 
 # --- Repartition actions / defensif (patrimoine consolide, livrets compris)
-actions          = 0.65   # cible normale
-bande            = 0.05   # demi-bande : alerte si l ecart depasse 5 points
-
-# --- Paliers de forte baisse, mesures sur WPEA.PA depuis son plus haut 1 an
-baisse_palier_1  = 0.15   # -15 % -> cible actions 70 %
-cible_palier_1   = 0.70
-baisse_palier_2  = 0.25   # -25 % -> 75 %
-cible_palier_2   = 0.75
-baisse_palier_3  = 0.35   # -35 % -> 80 %
-cible_palier_3   = 0.80
+actions          = 0.65   # cible
+bande            = 0.05   # correction si l ecart depasse 5 points
 
 # --- Poche actions
-emergents        = 0.10   # part de PAASI dans la poche actions (neutre ~ 10-11 %)
-emergents_bande  = 0.03   # alerte seulement si les emergents depassent la cible de plus de 3 points
-europe           = 0.30   # Europe toutes sources (PCEU, part Europe du MSCI World,
-                          # Label Equilibre, actions europeennes), en part de la poche
-                          # actions ; atteinte par les versements sur PCEU
-europe_bande     = 0.03   # alerte seulement si l Europe depasse la cible de plus de 3 points
+europe           = 0.30   # Europe toutes sources, en part de la poche actions (versements sur PCEU)
+emergents        = 0.10   # PAASI, en part de la poche actions
 poche_bonnes_affaires_max = 0.10  # actions individuelles, en part de la poche actions
 ligne_individuelle_max    = 0.05  # une seule action, en part du patrimoine total
 
+# --- Versement mensuel (premier vendredi non ferie du mois)
+montant_versement  = 1000
+versement_defensif = 350  # assurance vie ; les 650 EUR d actions vont en un seul
+                          # ordre au support le plus en retard (regles.md §4)
+
 # --- Assurance vie
-uc_av_min        = 0.32   # bas de la zone de pilotage : en dessous, les versements
-                          # mettent plus de 30 % en unites de compte
-uc_av_max        = 0.35   # haut de la zone de pilotage : au-dessus, versements au
-                          # minimum de 30 % d UC, sans arbitrage
-uc_av_versement_min = 0.30 # part minimale d UC dans chaque versement (condition du
-                          # boost BoursoVie, avec plus de 30 % d UC au 31 decembre)
-uc_av_alerte_decembre = 0.31 # alerte en decembre si la part d UC passe sous ce seuil
+uc_av_min        = 0.32   # zone visee d unites de compte : 32 a 35 %
+uc_av_max        = 0.35
+uc_av_versement_min = 0.30 # au moins 30 % d UC dans chaque versement (bonus du fonds euros)
 
 # --- PEA
 plafond_pea      = 150000
-alerte_plafond_pea = 0.90
 
-# --- Bonnes affaires (criteres appliques par Claude, regles.md §5)
-ba_baisse_min    = 0.25   # baisse depuis le plus haut 6 mois
-ba_delai_jours   = 30     # jours ecoules depuis le dernier choc (-10 % en 5 seances)
+# --- Bonnes affaires : filtres eliminatoires de bonnes_affaires.py (regles.md §5)
 ba_dette_ebitda_max = 2.5
 ba_marge_op_min  = 0.10
 ba_rentabilite_min = 0.10 # rentabilite des capitaux propres
-
-# --- Mouvement journalier qui declenche une analyse d une ligne individuelle
-ligne_mouvement_jour = 0.08
-
-# --- Versement mensuel
-jour_versement   = 5    # n est plus utilise : versement le premier vendredi non ferie du mois (03/12/2026)
-montant_versement = 1000
-# Reservoirs (regles.md §4) : cibles Europe et emergents a atteindre en
-# horizon_mois versements a partir de decembre 2026 (soit fin 2031)
-horizon_mois       = 60
-modulation_max     = 3    # chaque reservoir recoit entre 0 et 3 fois sa base
-# Bases du versement, calculees le 21/11/2026 (recalculees a chaque revue), en euros
-versement_wpea     = 130
-versement_pceu     = 370
-versement_paasi    = 150
-versement_defensif = 350  # assurance vie : au moins 30 % d UC (Euro Liquidity) par
-                          # versement, le reste en fonds euros (regles.md §4 et §8)
+ba_capi_min      = 1000000000
+ba_fscore_min    = 6      # score de Piotroski, sur 9
+ba_tendance_pct_min = 30  # tendance 12-1 mois hors des 30 % les plus faibles
