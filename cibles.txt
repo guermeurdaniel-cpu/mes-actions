@@ -54,7 +54,7 @@ ba_rentabilite_min = 0.10 # rentabilite des capitaux propres
 ligne_mouvement_jour = 0.08
 
 # --- Versement mensuel
-jour_versement   = 5
+jour_versement   = 5    # versement le vendredi le plus proche du 5 (entre le 2 et le 8)
 montant_versement = 1000
 # Reservoirs (regles.md §4) : cibles Europe et emergents a atteindre en
 # horizon_mois versements a partir de decembre 2026 (soit fin 2031)
