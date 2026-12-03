@@ -14,9 +14,8 @@ La revue elle-même est dans notes/AAAA-MM-JJ-revue.md.
 - Modulation : chaque réservoir entre 0 et 3 fois sa base chaque mois.
 - Bonnes affaires : au plus un achat par mois, 500 à 1 000 €, dans les plafonds.
 - Contrôle : à 12 et 24 mois, comparer les décisions modulées aux bases seules.
-- 03/12/2026 (décision de Daniel) : le réservoir émergents est versé sur PAEEM
-  (émergents larges) au lieu de PAASI ; base inchangée, 150 €. Stock de PAASI
-  arbitré vers PAEEM dans le PEA. Matières premières abandonnées.
+- 03/12/2026 (décision de Daniel) : le réservoir émergents reste sur PAASI
+  (PAEEM étudié, non retenu pour l'instant). Matières premières abandonnées.
 
 ## Point de départ (21/11/2026)
 
