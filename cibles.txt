@@ -21,13 +21,12 @@ baisse_palier_3  = 0.35   # -35 % -> 80 %
 cible_palier_3   = 0.80
 
 # --- Poche actions
-emergents        = 0.10   # part de PAASI dans la poche actions (neutre ~ 10-11 %)
+emergents        = 0.10   # part des emergents (PAEEM, et PAASI tant qu il en reste) dans la poche actions (neutre ~ 10-11 %)
 emergents_bande  = 0.03   # alerte seulement si les emergents depassent la cible de plus de 3 points
 europe           = 0.30   # Europe toutes sources (PCEU, part Europe du MSCI World,
                           # Label Equilibre, actions europeennes), en part de la poche
                           # actions ; atteinte par les versements sur PCEU
 europe_bande     = 0.03   # alerte seulement si l Europe depasse la cible de plus de 3 points
-matieres_premieres = 0.00 # CMSE : 0 % tant que les signaux ne sont pas confirmes
 poche_bonnes_affaires_max = 0.10  # actions individuelles, en part de la poche actions
 ligne_individuelle_max    = 0.05  # une seule action, en part du patrimoine total
 
@@ -64,6 +63,6 @@ modulation_max     = 3    # chaque reservoir recoit entre 0 et 3 fois sa base
 # Bases du versement, calculees le 21/11/2026 (recalculees a chaque revue), en euros
 versement_wpea     = 130
 versement_pceu     = 370
-versement_paasi    = 150
+versement_paeem    = 150  # ETF emergents larges, remplace PAASI le 03/12/2026
 versement_defensif = 350  # assurance vie : au moins 30 % d UC (Euro Liquidity) par
                           # versement, le reste en fonds euros (regles.md §4 et §8)
