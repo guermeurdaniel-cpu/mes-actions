@@ -1,7 +1,9 @@
 # Règles de la stratégie de placement
 
 Version du 21 novembre 2026, modifiée le 23 novembre 2026 (§2, §4, §8 :
-contraintes du boost BoursoVie). Document de référence commun au script quotidien
+contraintes du boost BoursoVie) et le 3 décembre 2026 (§3, §4, §5, §6 : PAEEM
+remplace PAASI, matières premières abandonnées, grille d'analyse et journal des
+avis pour les bonnes affaires ; décisions de Daniel). Document de référence commun au script quotidien
 (veille.py) et aux analyses de Claude. Il ne se modifie qu'une fois par an, ou
 lors d'une revue mensuelle quand une règle ci-dessous l'autorise. Les valeurs
 chiffrées sont dans **cibles.txt** : c'est ce fichier que lisent la page « Mes
@@ -50,9 +52,14 @@ Mesurés sur l'ETF MSCI World du PEA (WPEA) depuis son plus haut sur un an :
 
 ## 3. Poche actions
 
-- **Émergents : 10 % de la poche actions**, via PAASI (Asie émergente
-  seulement). C'est la position neutre : les émergents pèsent environ 11 % du
-  marché mondial (MSCI ACWI). Un retard se rattrape par les versements, sans
+- **Émergents : 10 % de la poche actions**, via PAEEM (Amundi PEA Emergent
+  ESG Transition, FR0013412020 : environ 24 pays, Asie, Amérique latine,
+  Moyen-Orient, Afrique du Sud). C'est la position neutre : les émergents pèsent
+  environ 11 % du marché mondial (MSCI ACWI). Décidé le 03/12/2026 : PAEEM
+  remplace PAASI (Asie émergente seule, pari régional sans justification) ; les
+  versements vont sur PAEEM et le stock de PAASI est arbitré vers PAEEM dans le
+  PEA (sans impôt), le prix d'achat de PAASI n'entrant pas dans la décision.
+  Un retard se rattrape par les versements, sans
   alerte ; alerte seulement si la part dépasse la cible de plus de 3 points.
 - **Europe : 30 % de la poche actions, toutes sources confondues** : part
   européenne du MSCI World (environ 15 %, dans Actions Internationales ESR et
@@ -64,9 +71,8 @@ Mesurés sur l'ETF MSCI World du PEA (WPEA) depuis son plus haut sur un an :
   si l'Europe recule ou en cas de palier de forte baisse. Pas d'alerte tant
   que l'Europe est sous la cible ; alerte si elle la dépasse de plus de
   3 points.
-- **Matières premières (CMSE)** : **0 %** aujourd'hui. Entrée possible par
-  paliers de 5 points de la poche actions, décidée en revue mensuelle, si les
-  signaux du §6 restent franchis plusieurs semaines.
+- **Matières premières : aucune exposition.** Décidé le 03/12/2026 : ni
+  ligne ni signal (prime faible hors période d'inflation, signal tardif).
 
 ## 4. Versement mensuel (le 5)
 
@@ -91,8 +97,8 @@ baisse est déclenché (§2).
    des achats de WPEA (15 %) et les achats d'actions européennes comptent pour
    l'Europe. WPEA reçoit le reste. Recalculée à chaque revue sur les montants
    réels : un mois où un réservoir reçoit plus réduit sa base des mois
-   suivants, et inversement. Bases au 21/11/2026 : PCEU 370 €, PAASI 150 €,
-   WPEA 130 €.
+   suivants, et inversement. Bases au 21/11/2026 : PCEU 370 €, émergents 150 €
+   (PAEEM depuis le 03/12/2026, PAASI auparavant), WPEA 130 €.
 2. **Modulation** : chaque mois, chaque réservoir reçoit **entre 0 et 3 fois
    sa base**, dans la limite des 650 €, selon la baisse depuis le plus haut,
    la valorisation et l'actualité. Exemple : l'Europe perd 15 % pendant que le
@@ -126,6 +132,31 @@ baisse est déclenché (§2).
   occasion ou piège. Exclusions : prévisions abaissées de plus de 15 %,
   dividende coupé, perte de parts de marché durable, activité directement
   menacée.
+- **Grille d'analyse** (03/12/2026), appuyée sur les études qui distinguent
+  les baisses passagères des baisses qui continuent. Pour chaque candidate
+  nouvelle ou dont le délai est atteint :
+  1. cause : baisse sans nouvelle propre à l'entreprise (secteur, marché,
+     ventes forcées), qui tend à se corriger, ou mauvaise nouvelle propre
+     (avertissement, objectifs réduits), après laquelle la baisse tend à
+     continuer (Chan, 2003) ;
+  2. révisions des bénéfices attendus par les analystes : tant qu'elles
+     baissent, la baisse tend à se poursuivre ; on attend qu'elles se
+     stabilisent ;
+  3. date des prochains résultats : après une mauvaise surprise, le cours
+     dérive souvent encore deux mois ; la publication suivante est le
+     catalyseur à attendre ;
+  4. valorisation : PER actuel face à sa médiane sur 5 ans ;
+  5. achats de dirigeants après la baisse (déclarations publiques sur le site
+     de l'AMF) : signal favorable ;
+  6. rachats d'actions annoncés : signal favorable secondaire ;
+  7. d'appoint : stabilisation du cours (pas de nouveau plus bas depuis un
+     mois).
+  Avis net : acheter, attendre (catalyseur et date), éviter.
+- **Journal des avis** : chaque avis (acheter, attendre, éviter) est noté par
+  Claude dans suivi/journal-avis.csv (date, valeur, symbole, avis, cours,
+  catalyseur). Le rapport de veille.py calcule chaque jour la performance de
+  chaque valeur depuis l'avis face au MSCI World (WPEA). Bilan à la revue
+  mensuelle ; aucune conclusion avant 12 mois, l'échantillon étant petit.
 - Rythme : **un achat par mois au plus**. Écrire en trois lignes pourquoi le
   marché a tort.
 - Sortie : seulement si la thèse écrite est invalidée, ou si la ligne dépasse
@@ -138,14 +169,12 @@ baisse est déclenché (§2).
 
 Ils ne déclenchent rien seuls : ils alimentent la revue mensuelle.
 
-- **Matières premières** : inflation de la zone euro (glissement annuel,
-  Eurostat via la BCE) et tendance de l'ETF iShares Diversified Commodity Swap
-  sur 6 et 12 mois. Signal allumé si l'inflation dépasse 3 % et que les deux
-  tendances sont positives.
-- **Émergents** : écart de performance PAASI / WPEA sur 12 mois. Signal allumé
+- **Émergents** : écart de performance PAEEM / WPEA sur 12 mois. Signal allumé
   au-delà de ±10 points ; le change euro/dollar est suivi en complément.
 - Un signal doit rester allumé **plusieurs semaines** (20 jours de bourse)
   avant qu'un changement de cible soit proposé, par palier de 5 points au plus.
+- L'inflation de la zone euro reste affichée dans le rapport, à titre
+  d'information seulement (signal matières premières supprimé le 03/12/2026).
 
 ## 7. Lignes individuelles détenues
 
