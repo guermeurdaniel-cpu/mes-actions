@@ -1,89 +1,15 @@
-name: Veille quotidienne
+name: Veille quotidienne (retiree)
 
-# Controle chiffre de la strategie (regles.md, cibles.txt) par veille.py.
-# Chaque jour ouvre a 16:45 UTC (17:45 Paris l hiver, 18:45 l ete), apres la
-# cloture d Euronext. Ecrit rapports/ et envoie un message Telegram seulement
-# s il y a une alerte. Aussi a la main (Run workflow) et a chaque modification
-# du script ou des cibles.
-#
-# Les lancements planifies de GitHub ne sont pas garantis (retards, oublis) :
-# deux lancements de secours suivent, a 17:15 et 18:15 UTC. Ils ne font rien
-# si le rapport du jour (rapports/veille-AAAA-MM-JJ.md) existe deja, pour
-# eviter les doublons sur Telegram. Ajoute le 23/11/2026.
-#
-# Corrige le 24/11/2026 : un lancement planifie du lundi est parti avec 10 h de
-# retard (4 h du matin, heure de Paris). Il a ecrit un faux rapport du mardi, avec
-# les cours du vendredi, et les lancements du mardi soir l ont pris pour le rapport
-# du jour et n ont rien fait. Desormais :
-#  - la date du jour est celle de Paris (et non UTC) ;
-#  - un lancement planifie qui part hors de la plage 17 h - 22 h (Paris) est ignore ;
-#  - veille.py verifie que les cours sont ceux du jour.
-#
-# Lancement a la demande de Claude : la tache du soir ecrit rapports/demande.txt,
-# ce qui declenche ce workflow tout de suite (sans Telegram, la note du soir suit).
+# Retiree le 03/12/2026 a la demande de Daniel : plus de script Python de veille
+# ni de message Telegram. L analyse est faite chaque soir par Claude (tache
+# planifiee), par recherche web. veille.py n est plus lance ; ce fichier et
+# veille.py peuvent etre supprimes depuis l interface web de GitHub.
 
 on:
-  schedule:
-    - cron: "45 16 * * 1-5"   # 17:45 Paris l hiver
-    - cron: "15 17 * * 1-5"   # secours, 18:15 Paris l hiver
-    - cron: "15 18 * * 1-5"   # secours, 19:15 Paris l hiver
   workflow_dispatch:
-  push:
-    branches: [ main ]
-    paths: [ 'veille.py', 'cibles.txt', '.github/workflows/veille.yml', 'rapports/demande.txt' ]
-
-permissions:
-  contents: write
-
-concurrency:
-  group: veille
-  cancel-in-progress: false
 
 jobs:
-  veille:
+  retire:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Deja fait aujourd hui ?
-        id: deja
-        run: |
-          if [ "${{ github.event_name }}" = "schedule" ]; then
-            JOUR=$(TZ=Europe/Paris date +%Y-%m-%d)
-            HEURE=$(TZ=Europe/Paris date +%-H)
-            if [ "$HEURE" -lt 17 ] || [ "$HEURE" -ge 22 ]; then
-              echo "Lancement planifie parti a ${HEURE} h (Paris), hors plage 17-22 h : ignore."
-              echo "fait=oui" >> "$GITHUB_OUTPUT"
-            elif [ -f "rapports/veille-${JOUR}.md" ]; then
-              echo "Rapport du jour deja present : rien a faire."
-              echo "fait=oui" >> "$GITHUB_OUTPUT"
-            fi
-          fi
-
-      - uses: actions/setup-python@v5
-        if: steps.deja.outputs.fait != 'oui'
-        with:
-          python-version: "3.12"
-
-      - name: Dependances
-        if: steps.deja.outputs.fait != 'oui'
-        run: pip install curl-cffi
-
-      - name: Veille
-        if: steps.deja.outputs.fait != 'oui'
-        env:
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python veille.py
-
-      - name: Commit du rapport
-        if: steps.deja.outputs.fait != 'oui'
-        run: |
-          git config user.name "veille-bot"
-          git config user.email "veille-bot@users.noreply.github.com"
-          git add rapports
-          git commit -m "veille $(TZ=Europe/Paris date +%Y-%m-%d)" || exit 0
-          for i in 1 2 3; do
-            git pull --rebase && git push && break
-            sleep 10
-          done
+      - run: echo "Workflow retire le 03/12/2026 : veille.py n est plus lance."
