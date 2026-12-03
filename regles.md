@@ -3,7 +3,8 @@
 Version du 21 novembre 2026, modifiée le 23 novembre 2026 (§2, §4, §8 :
 contraintes du boost BoursoVie) et le 3 décembre 2026 (§3, §4, §5, §6 : PAEEM
 remplace PAASI, matières premières abandonnées, grille d'analyse et journal des
-avis pour les bonnes affaires ; décisions de Daniel). Document de référence commun au script quotidien
+avis pour les bonnes affaires, témoin calculé par le script ; décisions de
+Daniel). Document de référence commun au script quotidien
 (veille.py) et aux analyses de Claude. Il ne se modifie qu'une fois par an, ou
 lors d'une revue mensuelle quand une règle ci-dessous l'autorise. Les valeurs
 chiffrées sont dans **cibles.txt** : c'est ce fichier que lisent la page « Mes
@@ -163,7 +164,14 @@ baisse est déclenché (§2).
   5 % du patrimoine. Jamais sur une simple variation de cours.
 - **Témoin** : chaque achat est comparé à ce qu'aurait donné WPEA à la même
   date. Si la poche fait moins bien que WPEA de plus de 10 points cumulés sur
-  3 ans glissants, elle est fermée et reversée dans le cœur.
+  3 ans glissants, elle est fermée et reversée dans le cœur. Calculé chaque jour
+  par veille.py depuis le 03/12/2026 à partir de apports.csv : chaque achat ou
+  vente d'une action individuelle est reproduit en euros sur WPEA le même jour ;
+  écart = (valeur de la poche − valeur du témoin) / capital engagé. La poche
+  compte les lignes du PEA ; Airbus du PEG (actionnariat salarié) est affiché à
+  part. Les ancrages du 16/06/2026 valent achat à la valeur de ce jour. Alerte
+  le jour où l'écart passe sous −10 points, puis à chaque versement tant qu'il
+  y reste ; la fermeture ne s'applique qu'avec 3 ans de mesure.
 
 ## 6. Signaux de fond, suivis chaque jour
 
