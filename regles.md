@@ -1,245 +1,141 @@
 # Règles de la stratégie de placement
 
-Version du 21 novembre 2026, modifiée le 23 novembre 2026 (§2, §4, §8 :
-contraintes du boost BoursoVie) et le 3 décembre 2026 (§1, §4, §8, §10 : versement
-le premier vendredi non férié du mois ; §3, §4, §5, §6 : PAASI conservé pour
-les émergents, matières premières abandonnées, grille d'analyse, journal des avis et témoin
-pour les bonnes affaires ; §5, §6, §10 : plus de script veille.py ni de note
-sur Telegram, l'analyse est faite par Claude ; l'alerte de bande de 3 % reste
-sur Telegram ; décisions de Daniel). Document de
-référence des analyses de Claude. Il ne se modifie qu'une fois par an, ou
-lors d'une revue mensuelle quand une règle ci-dessous l'autorise. Les valeurs
-chiffrées sont dans **cibles.txt**, lu aussi par la page « Mes valeurs ».
+Version simplifiée du 3 décembre 2026, décidée par Daniel (remplace la version
+du 21 novembre 2026 ; l'ancienne reste dans l'historique Git). Document de
+référence des analyses de Claude. Il ne se modifie qu'à une revue mensuelle,
+avec l'accord de Daniel. Les valeurs chiffrées sont dans **cibles.txt**, lu
+aussi par la page « Mes valeurs ».
 
 ## 1. Principes
 
-- Horizon : retraite vers 2042, environ 16 ans. Pas de besoin de revenu.
+- Horizon : retraite vers 2042. Pas de besoin de revenu.
 - Versement d'environ **1 000 € par mois, le premier vendredi du mois qui
-  n'est pas férié** (décidé le 03/12/2026, à la place du 5 fixe). Si le
-  premier vendredi est férié en France ou jour de fermeture d'Euronext
-  (1er janvier, Vendredi saint, 1er mai, 1er novembre), le versement passe au
-  vendredi suivant.
-- Le cœur est indiciel (MSCI World). Les actions individuelles restent une
-  petite poche encadrée.
-- Aucune décision sous le coup de l'émotion : toute décision applique une
-  règle écrite ici, et elle est notée dans le journal (notes/).
+  n'est pas férié** (si ce vendredi est férié en France ou si la Bourse de
+  Paris est fermée, le vendredi suivant).
+- Toute décision applique une règle écrite ici et laisse une trace dans
+  notes/.
 
-## 2. Répartition actions / défensif
+## 2. Répartition : 65 % actions, 35 % défensif
 
-- **Cible : 65 % actions, 35 % défensif**, sur le patrimoine consolidé
-  (PEG + PEA + assurance vie + livrets). Les livrets comptent dans le défensif,
-  intérêts compris.
-- Alerte si l'écart dépasse **5 points**. Le retour vers la cible se fait
-  d'abord par l'orientation des versements mensuels, ensuite seulement par
-  arbitrage.
+- Sur tout le patrimoine : PEG, PEA, assurance vie et livrets. Le défensif,
+  ce sont le fonds euros, le monétaire et les livrets.
+- Si l'écart dépasse **5 points**, on corrige d'abord par les versements,
+  puis par un arbitrage s'il le faut.
+- C'est la seule règle de répartition : pas de palier de baisse, pas de
+  pari sur les marchés.
 
-### Paliers de forte baisse
+## 3. La poche actions
 
-Mesurés sur l'ETF MSCI World du PEA (WPEA) depuis son plus haut sur un an :
+- **Cœur : MSCI World** (WPEA dans le PEA, Actions Internationales dans le
+  PEG).
+- **Europe : 30 % de la poche actions**, toutes sources confondues (la part
+  européenne du MSCI World, le Label Équilibre, les actions européennes et
+  l'ETF MSCI Europe PCEU), atteinte par les versements sur PCEU.
+- **Émergents : 10 % de la poche actions**, via PAASI (Asie émergente).
+- **Bonnes affaires : 10 % au plus de la poche actions** (§5).
 
-| Baisse du MSCI World | Nouvelle cible actions |
-|---|---|
-| −15 % | 70 % |
-| −25 % | 75 % |
-| −35 % | 80 % |
+## 4. Le versement du mois
 
-- Le passage à un palier s'applique **immédiatement**, sans attendre la revue
-  mensuelle : c'est la seule exception à la règle de décision à froid.
-- Ordre de mobilisation du défensif :
-  1. monétaire de l'assurance vie (Amundi Euro Liquidity) vers des unités de
-     compte actions, sans frais ni impôt. Montant limité : après une baisse
-     supplémentaire de 25 % des actions, la part d'unités de compte du
-     contrat doit rester au-dessus de 30 % (condition du boost, §8) ; sinon,
-     transférer moins ;
-  2. monétaire du PEG (Label Monétaire ESR) vers Actions Internationales ESR ;
-  3. livrets vers le PEA, dans la limite du plafond de versement.
-- Retour à 65/35 : progressif, par les versements mensuels, une fois le MSCI
-  World revenu à son plus haut. Pas de vente d'actions pour y revenir.
+- **350 € dans l'assurance vie** : au moins 30 % sur Amundi Euro Liquidity
+  (condition du bonus du fonds euros), le reste sur le fonds euros ; plus de
+  monétaire si le contrat est sous 32 % d'unités de compte (§6).
+- **650 € d'actions, en un seul ordre**, sur le support le plus en retard,
+  en euros, sur sa cible : PCEU si l'Europe est sous 30 %, PAASI si les
+  émergents sont sous 10 % ; si les deux sont à leur cible, WPEA.
+- Un mois où une bonne affaire est achetée (§5), les 650 € vont à l'action ;
+  si l'achat dépasse 650 €, le complément est pris sur les 350 € du
+  défensif.
 
-## 3. Poche actions
+## 5. La poche « bonnes affaires »
 
-- **Émergents : 10 % de la poche actions**, via PAASI (Amundi PEA Asie
-  Émergente, FR0013412012 : Asie seulement). C'est la position neutre : les
-  émergents pèsent environ 11 % du marché mondial (MSCI ACWI). Décidé le
-  03/12/2026 : on reste sur PAASI pour l'instant ; PAEEM (émergents larges,
-  FR0013412020) reste l'alternative étudiée, à rediscuter en revue.
-  Un retard se rattrape par les versements, sans
-  alerte ; alerte seulement si la part dépasse la cible de plus de 3 points.
-- **Europe : 30 % de la poche actions, toutes sources confondues** : part
-  européenne du MSCI World (environ 15 %, dans Actions Internationales ESR et
-  WPEA), Label Équilibre, actions européennes (Airbus, ASML, Air Liquide,
-  Genfit...) et PCEU (MSCI Europe). Le MSCI World est très concentré sur les
-  États-Unis (environ 73 %) et la technologie, et mes dépenses futures sont en
-  euros. Point de départ le 21/11/2026 : 22,9 %. Décidé le 21/11/2026 : la
-  cible est atteinte par les versements sur PCEU en 5 ans environ, plus vite
-  si l'Europe recule ou en cas de palier de forte baisse. Pas d'alerte tant
-  que l'Europe est sous la cible ; alerte si elle la dépasse de plus de
-  3 points.
-- **Matières premières : aucune exposition.** Décidé le 03/12/2026 : ni
-  ligne ni signal (prime faible hors période d'inflation, signal tardif).
+### Ce qu'on cherche
 
-## 4. Versement mensuel (premier vendredi non férié du mois)
+Une entreprise **solide, bon marché, dont le cours ne s'effondre pas**.
+Acheter une action seulement parce qu'elle a beaucoup baissé va contre les
+études : à 3-12 mois, les titres en forte baisse ont tendance à continuer de
+baisser. On combine donc trois familles de signaux parmi les mieux
+documentées, en Europe comme ailleurs :
 
-Le versement remplit des **réservoirs** sur un horizon de **5 ans** (60
-versements, de décembre 2026 à fin 2031), avec une modulation mensuelle selon
-l'actualité. Décidé le 21/11/2026.
+- **Valeur** : bénéfices attendus et flux de trésorerie disponible élevés
+  par rapport au prix ;
+- **Qualité** : rentabilité, marge, peu de dette, et le score de Piotroski
+  (9 tests comptables d'une année sur l'autre). Parmi les actions bon
+  marché, il sépare celles qui se redressent de celles qui restent des
+  pièges ;
+- **Tendance** : performance sur 12 mois hors dernier mois. Une action bon
+  marché qui continue de chuter est souvent un piège.
 
-**Défensif : 350 €**, uniquement dans l'assurance vie. Pour bénéficier du
-boost du fonds euros (§8), chaque versement contient **au moins 30 %
-d'unités de compte** (Amundi Euro Liquidity), soit 105 € au moins ; le reste
-va au fonds euros. Si la part d'unités de compte du contrat est sous 32 %,
-la part d'unités de compte du versement monte jusqu'à 100 % pour revenir
-dans la zone 32-35 %. Ce montant ne
-change que si la répartition 65/35 sort de sa bande ou si un palier de forte
-baisse est déclenché (§2).
+### Le tri automatique (script bonnes_affaires.py, chaque soir de bourse)
 
-**Actions : 650 €**, entre trois réservoirs et les bonnes affaires.
+- Univers : les valeurs éligibles au PEA suivies par telemesure-zone-euro.
+- Filtres éliminatoires : banques, assurances et foncières exclues ;
+  capitalisation d'au moins 1 milliard ; dette nette / EBITDA sous 2,5 ;
+  flux de trésorerie disponible positif ; marge d'exploitation et
+  rentabilité des capitaux propres au-dessus de 10 % ; Piotroski d'au moins
+  6 sur 9 ; tendance hors des 30 % les plus faibles.
+- Score : moyenne des rangs valeur, qualité et tendance. Le résultat, les
+  dix meilleures candidates, est dans rapports/bonnes-affaires.md.
 
-1. **Base de chaque réservoir** : le montant mensuel qui, répété jusqu'à fin
-   2031, amène l'Europe à 30 % et les émergents à 10 % d'une poche actions
-   qui grossit de 650 € par mois (effet de marché ignoré). La part européenne
-   des achats de WPEA (15 %) et les achats d'actions européennes comptent pour
-   l'Europe. WPEA reçoit le reste. Recalculée à chaque revue sur les montants
-   réels : un mois où un réservoir reçoit plus réduit sa base des mois
-   suivants, et inversement. Bases au 21/11/2026 : PCEU 370 €, PAASI 150 €,
-   WPEA 130 €.
-2. **Modulation** : chaque mois, chaque réservoir reçoit **entre 0 et 3 fois
-   sa base**, dans la limite des 650 €, selon la baisse depuis le plus haut,
-   la valorisation et l'actualité. Exemple : l'Europe perd 15 % pendant que le
-   monde est stable, PCEU peut recevoir jusqu'à 650 € ce mois-là.
-3. **Bonnes affaires** : au plus un achat par mois, entre 500 et 1 000 €, pris
-   sur la part actions du mois, seulement si l'analyse conclut à une vraie
-   occasion (§5) et dans les plafonds.
-4. **Mémoire et contrôle** : chaque revue est consignée dans
-   suivi/plan-versements.md (écarts, bases, décision, justification, et ce
-   qu'aurait donné la base sans modulation), puis comparée aux achats réels de
-   apports.csv. À 12 puis 24 mois, la performance des décisions modulées est
-   comparée à celle des bases seules ; si la modulation ne fait pas mieux, on
-   revient aux bases.
+### La vérification par Claude (note du soir)
 
-## 5. Poche « bonnes affaires » (actions individuelles)
+Pour les meilleures candidates, par recherche web :
+1. y a-t-il une mauvaise nouvelle propre à l'entreprise depuis moins de deux
+   mois (avertissement, objectifs réduits) ? Si oui, on attend ;
+2. les analystes baissent-ils encore leurs prévisions de bénéfices ? Si
+   oui, on attend ;
+3. date des prochains résultats ; achats de dirigeants (déclarations AMF) ;
+   rachats d'actions ; PER face à sa médiane sur 5 ans.
 
-- Taille : **10 % de la poche actions au plus**, toutes lignes individuelles
-  comprises. Une seule ligne : **5 % du patrimoine au plus**.
-- Univers : valeurs éligibles au PEA, de préférence cotées à Paris, Amsterdam ou
-  Bruxelles (pas d'ordre minimal). Ailleurs, minimum de 2 500 € chez BoursoBank.
-- **Repérage, chaque soir par Claude**, par recherche web (palmarès des
-  plus fortes baisses, pages de cours et de ratios des sites financiers ; plus
-  de script depuis le 03/12/2026) :
-  - baisse d'au moins 25 % depuis le plus haut sur 6 mois ;
-  - santé financière : dette nette / EBITDA < 2,5, flux de trésorerie disponible
-    positif, marge d'exploitation > 10 %, rentabilité des capitaux propres
-    > 10 % ;
-  - banques et assurances exclues (ces ratios n'ont pas de sens pour elles).
-- **Délai** : au moins **un mois** après le dernier choc (dernière baisse d'au
-  moins 10 % en 5 séances), pour laisser passer la baisse qui suit souvent une
-  mauvaise nouvelle.
-- **Avant d'acheter**, analyse par Claude : actualité, raison de la baisse,
-  occasion ou piège. Exclusions : prévisions abaissées de plus de 15 %,
-  dividende coupé, perte de parts de marché durable, activité directement
-  menacée.
-- **Grille d'analyse** (03/12/2026), appuyée sur les études qui distinguent
-  les baisses passagères des baisses qui continuent. Pour chaque candidate
-  nouvelle ou dont le délai est atteint :
-  1. cause : baisse sans nouvelle propre à l'entreprise (secteur, marché,
-     ventes forcées), qui tend à se corriger, ou mauvaise nouvelle propre
-     (avertissement, objectifs réduits), après laquelle la baisse tend à
-     continuer (Chan, 2003) ;
-  2. révisions des bénéfices attendus par les analystes : tant qu'elles
-     baissent, la baisse tend à se poursuivre ; on attend qu'elles se
-     stabilisent ;
-  3. date des prochains résultats : après une mauvaise surprise, le cours
-     dérive souvent encore deux mois ; la publication suivante est le
-     catalyseur à attendre ;
-  4. valorisation : PER actuel face à sa médiane sur 5 ans ;
-  5. achats de dirigeants après la baisse (déclarations publiques sur le site
-     de l'AMF) : signal favorable ;
-  6. rachats d'actions annoncés : signal favorable secondaire ;
-  7. d'appoint : stabilisation du cours (pas de nouveau plus bas depuis un
-     mois).
-  Avis net : acheter, attendre (catalyseur et date), éviter.
-- **Journal des avis** : chaque avis (acheter, attendre, éviter) est noté par
-  Claude dans suivi/journal-avis.csv (date, valeur, symbole, avis, cours,
-  catalyseur). À chaque revue mensuelle, Claude calcule la performance de
-  chaque valeur depuis l'avis face au MSCI World (WPEA). Aucune conclusion
-  avant 12 mois, l'échantillon étant petit.
-- Rythme : **un achat par mois au plus**. Écrire en trois lignes pourquoi le
-  marché a tort.
-- Sortie : seulement si la thèse écrite est invalidée, ou si la ligne dépasse
-  5 % du patrimoine. Jamais sur une simple variation de cours.
-- **Témoin** : chaque achat est comparé à ce qu'aurait donné WPEA à la même
-  date. Si la poche fait moins bien que WPEA de plus de 10 points cumulés sur
-  3 ans glissants, elle est fermée et reversée dans le cœur. Calculé à chaque
-  revue mensuelle par Claude à partir de apports.csv : chaque achat ou
-  vente d'une action individuelle est reproduit en euros sur WPEA le même jour ;
-  écart = (valeur de la poche − valeur du témoin) / capital engagé. La poche
-  compte les lignes du PEA ; Airbus du PEG (actionnariat salarié) est affiché à
-  part. Les ancrages du 16/06/2026 valent achat à la valeur de ce jour. La
-  revue signale un écart sous −10 points ; la fermeture ne s'applique qu'avec
-  3 ans de mesure.
+Avis net : acheter, attendre (catalyseur et date), éviter. Chaque avis est
+noté dans suivi/journal-avis.csv.
 
-## 6. Signal de fond, suivi à la revue mensuelle
+### Achat, durée, sortie
 
-Il ne déclenche rien seul : il alimente la revue mensuelle.
+- **Au plus un achat par mois**, le jour du versement, entre 500 et 1 000 € :
+  la meilleure candidate avec un avis « acheter ». Une ligne : **5 % du
+  patrimoine au plus**.
+- **Revue de chaque ligne 12 mois après l'achat** : on garde si elle passe
+  toujours les filtres et reste dans la moitié haute du classement ; sinon on
+  vend (sans impôt dans le PEA) et l'argent revient au versement suivant.
+- Vente avant 12 mois seulement si la société ne passe plus les filtres de
+  dette ou de flux de trésorerie, ou si son Piotroski tombe à 3 ou moins.
+- Lignes déjà détenues avant cette stratégie : ASML (conviction, monopole de
+  la lithographie EUV), Air Liquide (valeur de fond), Genfit (seule ligne
+  spéculative, pas de renforcement) et Airbus (actionnariat salarié du PEG).
+  Elles suivent leur thèse : on sort si elle est invalidée, jamais sur une
+  simple variation de cours.
 
-- **Émergents** : écart de performance PAASI / WPEA sur 12 mois, mesuré par
-  Claude à chaque revue. Signal allumé au-delà de ±10 points ; le change
-  euro/dollar est suivi en complément.
-- Un changement de cible n'est proposé que si le signal reste allumé deux
-  revues de suite, par palier de 5 points au plus.
-- Signal matières premières supprimé le 03/12/2026.
+### Contrôle
 
-## 7. Lignes individuelles détenues
+- **Témoin** : chaque achat est comparé au même montant placé sur WPEA le
+  même jour. Si la poche fait plus de 10 points de moins que WPEA sur 3 ans,
+  on la ferme et l'argent revient au MSCI World.
+- **Journal des avis** : à chaque revue mensuelle, performance de chaque avis
+  face au MSCI World. Aucune conclusion avant 12 mois.
 
-| Ligne | Thèse | Conditions de sortie ou d'allègement |
-|---|---|---|
-| Airbus (PEG) | Carnet de commandes record et montée des cadences de livraison | Cadences durablement révisées en baisse ; ligne au-delà de 5 % du patrimoine. Vigilance : exposition déjà forte au secteur par l'emploi |
-| Air Liquide (PEA) | Valeur de fond : croissance régulière, marge en hausse, dividende croissant | Marge en recul deux années de suite ; dividende stable ou en baisse |
-| ASML (PEA) | Monopole de la lithographie EUV, demande supérieure à l'offre en 2027-2028 | Baisse durable des commandes ; restrictions d'export vers la Chine aggravées ; ligne au-delà de 5 % du patrimoine |
-| Genfit (PEA) | **Spéculatif.** Redevances Iqirvo en forte croissance, nangibotide en phase 2a (données au second semestre 2027), financement assuré jusqu'en 2029 | Redevances en recul deux trimestres de suite ; augmentation de capital ; essai retardé ou décevant. Pas de renforcement |
+## 6. Assurance vie
 
-Un mouvement de plus de 8 % dans la journée, ou une publication de résultats,
-déclenche une analyse de la ligne par Claude le soir même.
+- Bonus de 1,5 % sur le fonds euros : chaque versement contient au moins
+  30 % d'unités de compte, et le contrat doit en compter plus de 30 % au
+  31 décembre. Zone visée : **32 à 35 %**.
+- Unités de compte : monétaire uniquement (Amundi Euro Liquidity).
+- Revue de décembre : vérifier la part prévue au 31 décembre ; sous 31 %,
+  arbitrage du fonds euros vers le monétaire avant le 20 décembre.
+- Revue de février : saisir les intérêts et le bonus crédités fin janvier.
 
-## 8. Assurance vie
+## 7. Enveloppes
 
-- **Boost du fonds euros** : prime d'intérêts versée fin janvier avec les
-  intérêts du fonds euros. Deux conditions : chaque versement contient
-  **au moins 30 % d'unités de compte**, et la part d'unités de compte du
-  contrat **dépasse 30 % au 31 décembre**. Les deux sont toujours respectées,
-  sauf décision contraire notée dans le journal (notes/).
-- Poche unités de compte : **monétaire uniquement** (Amundi Euro Liquidity).
-- Zone de pilotage : **32 à 35 %** d'unités de compte.
-  - Au-dessus de 35 % : pas d'arbitrage ; les versements se font au minimum
-    de 30 % d'unités de compte.
-  - Sous 32 % : la part d'unités de compte des versements augmente (jusqu'à
-    100 %) pour revenir dans la zone.
-- **Revue de février** : saisir dans apports.csv les intérêts du fonds euros
-  et le boost crédités fin janvier (prix 0), puis recalculer la part d'unités
-  de compte.
-- **Revue de décembre** : calculer la part d'unités de compte prévue au
-  31 décembre, en supposant une baisse de 10 % des unités de compte actions.
-  Sous 31 % : arbitrage du fonds euros vers Amundi Euro Liquidity avant le
-  20 décembre.
-- Arbitrage du 21/11/2026 de Carmignac Sécurité, de l'ETF Euro Corporate SRI et
-  du reliquat ODDO 2029 vers Amundi Euro Liquidity : en cours ; les montants
-  estimés de apports.csv seront remplacés par ceux de l'avis d'opéré.
-- Le monétaire est la première réserve mobilisée par les paliers de forte baisse
-  (avec la limite du §2).
+- **PEA** en priorité pour les actions, jusqu'au plafond de 150 000 €.
+- **PEG et PER** : seulement l'intéressement et la participation (pas
+  d'abondement sur les versements volontaires).
+- **Livrets** : épargne de précaution, comptée dans le défensif.
 
-## 9. Enveloppes
-
-- **PEA en priorité** jusqu'au plafond de 150 000 € de versements ; alerte à 90 %.
-- **PER** : pas de versement mensuel. Un versement en décembre seulement si le
-  gain fiscal net est positif (taux marginal actuel 30 %).
-- **Livrets** : intérêts à saisir au 31 décembre (prix 0), nouveau taux à
-  ajouter dans supports.txt à chaque révision (1er février, 1er août).
-
-## 10. Organisation
+## 8. Qui fait quoi
 
 | Qui | Quand | Quoi |
 |---|---|---|
-| Claude (tâche planifiée) | Chaque jour ouvré, vers 20 h 15 | Note quotidienne (dans l'application Claude, copie dans notes/) : marchés, paliers, lignes individuelles, repérage et analyse des bonnes affaires, journal des avis |
-| Claude (tâche planifiée) | Le premier vendredi non férié du mois, à 7 h 45 | Revue mensuelle : répartition du patrimoine, versement, témoin et journal des avis, éventuel changement de cible |
-| Alerte de bande (Worker Cloudflare alerte-asml) | Toutes les 5 minutes en séance | Message Telegram si une valeur cotée de supports.txt bouge de plus de 3 % par rapport à la clôture de la veille ; conservée par décision du 03/12/2026 |
-| Daniel | À chaque décision | Exécution des ordres, saisie dans l'onglet Saisie |
+| Script bonnes_affaires.py (GitHub) | Chaque soir de bourse | Classement des bonnes affaires dans rapports/bonnes-affaires.md |
+| Claude (tâche planifiée) | Chaque soir de bourse, vers 20 h 15 | Note courte dans l'application : verdict, alerte s'il faut agir, bonnes affaires vérifiées |
+| Claude (tâche planifiée) | Le premier vendredi non férié, 7 h 45 | Revue mensuelle : répartition, versement, achat éventuel, témoin et journal des avis |
+| Alerte de bande (Cloudflare) | Toutes les 5 minutes en séance | Message Telegram si une valeur cotée bouge de plus de 3 % dans la journée |
+| Daniel | Jour du versement | Passer les ordres et les saisir dans l'onglet Saisie |
