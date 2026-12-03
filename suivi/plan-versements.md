@@ -1,14 +1,13 @@
 # Plan des versements mensuels
 
-Journal tenu par Claude à chaque revue mensuelle, le vendredi le plus proche
-du 5 (regles.md §4). Une entrée par mois,
-la plus récente en haut. Ce fichier n'est pas envoyé sur Telegram : seule la
-revue (notes/AAAA-MM-JJ-revue.md) l'est.
+Journal tenu par Claude à chaque revue mensuelle, le premier vendredi non
+férié du mois (regles.md §4). Une entrée par mois, la plus récente en haut.
+La revue elle-même est dans notes/AAAA-MM-JJ-revue.md.
 
 ## Paramètres (décision du 21/11/2026)
 
-- Versement : 1 000 € le vendredi le plus proche du 5 (le 5 fixe jusqu'au
-  03/12/2026). Défensif 350 € dans l'assurance vie (fonds
+- Versement : 1 000 € le premier vendredi non férié du mois (le 5 fixe
+  jusqu'au 03/12/2026). Défensif 350 € dans l'assurance vie (fonds
   euros + Amundi Euro Liquidity, unités de compte entre 32 et 35 %). Actions 650 €.
 - Réservoirs à remplir en 60 versements (décembre 2026 à fin 2031) :
   Europe 30 % de la poche actions (toutes sources), émergents 10 %.
