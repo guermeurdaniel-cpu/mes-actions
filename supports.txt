@@ -145,6 +145,18 @@ source    = yahoo
 actions   = 1.00
 geo       = emergents
 # ETF Amundi PEA Asie Emergente (FR0013412012), replication synthetique.
+# Remplace par PAEEM le 03/12/2026 : plus de versement ; le stock est arbitre
+# vers PAEEM dans le PEA. Garder ce bloc tant qu il reste des parts (historique).
+
+[ETF Emergents]
+cle       = PAEEM.PA
+enveloppe = PEA
+source    = yahoo
+actions   = 1.00
+geo       = emergents
+# ETF Amundi PEA Emergent (MSCI Emerging) ESG Transition (FR0013412020),
+# replication synthetique, environ 24 pays emergents (Asie, Amerique latine,
+# Moyen-Orient, Afrique du Sud). ETF emergents de reference depuis le 03/12/2026.
 
 [ETF MSCI Europe]
 cle       = PCEU.PA
