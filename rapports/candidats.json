@@ -7,12 +7,12 @@
   "nom": "ASM International",
   "delai_ok": false
  },
- "VK.PA": {
-  "nom": "Vallourec",
-  "delai_ok": false
- },
  "RHM.DE": {
   "nom": "Rheinmetall",
+  "delai_ok": false
+ },
+ "VK.PA": {
+  "nom": "Vallourec",
   "delai_ok": false
  },
  "MELE.BR": {
@@ -23,32 +23,28 @@
   "nom": "Neste",
   "delai_ok": false
  },
- "MONC.MI": {
-  "nom": "Moncler",
-  "delai_ok": false
- },
  "ASML.AS": {
   "nom": "ASML",
   "delai_ok": false
  },
- "ENR.DE": {
-  "nom": "Siemens Energy",
+ "MONC.MI": {
+  "nom": "Moncler",
   "delai_ok": false
  },
  "RMS.PA": {
   "nom": "Hermès",
   "delai_ok": true
  },
- "SU.PA": {
-  "nom": "Schneider Electric",
-  "delai_ok": true
- },
  "EQS.PA": {
   "nom": "Equasens",
   "delai_ok": true
  },
- "WAVE.PA": {
-  "nom": "Wavestone",
+ "ENR.DE": {
+  "nom": "Siemens Energy",
+  "delai_ok": false
+ },
+ "SU.PA": {
+  "nom": "Schneider Electric",
   "delai_ok": true
  }
 }
