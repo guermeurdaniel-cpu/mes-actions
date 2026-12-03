@@ -2,22 +2,22 @@
 
 Version du 21 novembre 2026, modifiée le 23 novembre 2026 (§2, §4, §8 :
 contraintes du boost BoursoVie) et le 3 décembre 2026 (§1, §4, §8, §10 : versement
-le vendredi le plus proche du 5 ; §3, §4, §5, §6 : PAEEM
-remplace PAASI, matières premières abandonnées, grille d'analyse et journal des
-avis pour les bonnes affaires, témoin calculé par le script ; décisions de
-Daniel). Document de référence commun au script quotidien
-(veille.py) et aux analyses de Claude. Il ne se modifie qu'une fois par an, ou
+le premier vendredi non férié du mois ; §3, §4, §5, §6 : PAEEM remplace PAASI,
+matières premières abandonnées, grille d'analyse, journal des avis et témoin
+pour les bonnes affaires ; §5, §6, §10 : plus de script veille.py ni de
+Telegram, l'analyse est faite par Claude ; décisions de Daniel). Document de
+référence des analyses de Claude. Il ne se modifie qu'une fois par an, ou
 lors d'une revue mensuelle quand une règle ci-dessous l'autorise. Les valeurs
-chiffrées sont dans **cibles.txt** : c'est ce fichier que lisent la page « Mes
-valeurs » et le script.
+chiffrées sont dans **cibles.txt**, lu aussi par la page « Mes valeurs ».
 
 ## 1. Principes
 
 - Horizon : retraite vers 2042, environ 16 ans. Pas de besoin de revenu.
-- Versement d'environ **1 000 € par mois, le vendredi le plus proche du 5**
-  (le seul vendredi entre le 2 et le 8 du mois ; décidé le 03/12/2026, à la
-  place du 5 fixe). Si ce vendredi est férié en bourse, les ordres passent le
-  jour ouvré suivant.
+- Versement d'environ **1 000 € par mois, le premier vendredi du mois qui
+  n'est pas férié** (décidé le 03/12/2026, à la place du 5 fixe). Si le
+  premier vendredi est férié en France ou jour de fermeture d'Euronext
+  (1er janvier, Vendredi saint, 1er mai, 1er novembre), le versement passe au
+  vendredi suivant.
 - Le cœur est indiciel (MSCI World). Les actions individuelles restent une
   petite poche encadrée.
 - Aucune décision sous le coup de l'émotion : toute décision applique une
@@ -79,7 +79,7 @@ Mesurés sur l'ETF MSCI World du PEA (WPEA) depuis son plus haut sur un an :
 - **Matières premières : aucune exposition.** Décidé le 03/12/2026 : ni
   ligne ni signal (prime faible hors période d'inflation, signal tardif).
 
-## 4. Versement mensuel (vendredi le plus proche du 5)
+## 4. Versement mensuel (premier vendredi non férié du mois)
 
 Le versement remplit des **réservoirs** sur un horizon de **5 ans** (60
 versements, de décembre 2026 à fin 2031), avec une modulation mensuelle selon
@@ -124,7 +124,9 @@ baisse est déclenché (§2).
   comprises. Une seule ligne : **5 % du patrimoine au plus**.
 - Univers : valeurs éligibles au PEA, de préférence cotées à Paris, Amsterdam ou
   Bruxelles (pas d'ordre minimal). Ailleurs, minimum de 2 500 € chez BoursoBank.
-- **Repérage, chaque jour par le script** :
+- **Repérage, chaque soir par Claude**, par recherche web (palmarès des
+  plus fortes baisses, pages de cours et de ratios des sites financiers ; plus
+  de script depuis le 03/12/2026) :
   - baisse d'au moins 25 % depuis le plus haut sur 6 mois ;
   - santé financière : dette nette / EBITDA < 2,5, flux de trésorerie disponible
     positif, marge d'exploitation > 10 %, rentabilité des capitaux propres
@@ -159,34 +161,34 @@ baisse est déclenché (§2).
   Avis net : acheter, attendre (catalyseur et date), éviter.
 - **Journal des avis** : chaque avis (acheter, attendre, éviter) est noté par
   Claude dans suivi/journal-avis.csv (date, valeur, symbole, avis, cours,
-  catalyseur). Le rapport de veille.py calcule chaque jour la performance de
-  chaque valeur depuis l'avis face au MSCI World (WPEA). Bilan à la revue
-  mensuelle ; aucune conclusion avant 12 mois, l'échantillon étant petit.
+  catalyseur). À chaque revue mensuelle, Claude calcule la performance de
+  chaque valeur depuis l'avis face au MSCI World (WPEA). Aucune conclusion
+  avant 12 mois, l'échantillon étant petit.
 - Rythme : **un achat par mois au plus**. Écrire en trois lignes pourquoi le
   marché a tort.
 - Sortie : seulement si la thèse écrite est invalidée, ou si la ligne dépasse
   5 % du patrimoine. Jamais sur une simple variation de cours.
 - **Témoin** : chaque achat est comparé à ce qu'aurait donné WPEA à la même
   date. Si la poche fait moins bien que WPEA de plus de 10 points cumulés sur
-  3 ans glissants, elle est fermée et reversée dans le cœur. Calculé chaque jour
-  par veille.py depuis le 03/12/2026 à partir de apports.csv : chaque achat ou
+  3 ans glissants, elle est fermée et reversée dans le cœur. Calculé à chaque
+  revue mensuelle par Claude à partir de apports.csv : chaque achat ou
   vente d'une action individuelle est reproduit en euros sur WPEA le même jour ;
   écart = (valeur de la poche − valeur du témoin) / capital engagé. La poche
   compte les lignes du PEA ; Airbus du PEG (actionnariat salarié) est affiché à
-  part. Les ancrages du 16/06/2026 valent achat à la valeur de ce jour. Alerte
-  le jour où l'écart passe sous −10 points, puis à chaque versement tant qu'il
-  y reste ; la fermeture ne s'applique qu'avec 3 ans de mesure.
+  part. Les ancrages du 16/06/2026 valent achat à la valeur de ce jour. La
+  revue signale un écart sous −10 points ; la fermeture ne s'applique qu'avec
+  3 ans de mesure.
 
-## 6. Signaux de fond, suivis chaque jour
+## 6. Signal de fond, suivi à la revue mensuelle
 
-Ils ne déclenchent rien seuls : ils alimentent la revue mensuelle.
+Il ne déclenche rien seul : il alimente la revue mensuelle.
 
-- **Émergents** : écart de performance PAEEM / WPEA sur 12 mois. Signal allumé
-  au-delà de ±10 points ; le change euro/dollar est suivi en complément.
-- Un signal doit rester allumé **plusieurs semaines** (20 jours de bourse)
-  avant qu'un changement de cible soit proposé, par palier de 5 points au plus.
-- L'inflation de la zone euro reste affichée dans le rapport, à titre
-  d'information seulement (signal matières premières supprimé le 03/12/2026).
+- **Émergents** : écart de performance PAEEM / WPEA sur 12 mois, mesuré par
+  Claude à chaque revue. Signal allumé au-delà de ±10 points ; le change
+  euro/dollar est suivi en complément.
+- Un changement de cible n'est proposé que si le signal reste allumé deux
+  revues de suite, par palier de 5 points au plus.
+- Signal matières premières supprimé le 03/12/2026.
 
 ## 7. Lignes individuelles détenues
 
@@ -220,8 +222,6 @@ déclenche une analyse de la ligne par Claude le soir même.
   31 décembre, en supposant une baisse de 10 % des unités de compte actions.
   Sous 31 % : arbitrage du fonds euros vers Amundi Euro Liquidity avant le
   20 décembre.
-- En décembre, la note quotidienne alerte si la part d'unités de compte passe
-  sous 31 %.
 - Arbitrage du 21/11/2026 de Carmignac Sécurité, de l'ETF Euro Corporate SRI et
   du reliquat ODDO 2029 vers Amundi Euro Liquidity : en cours ; les montants
   estimés de apports.csv seront remplacés par ceux de l'avis d'opéré.
@@ -240,8 +240,6 @@ déclenche une analyse de la ligne par Claude le soir même.
 
 | Qui | Quand | Quoi |
 |---|---|---|
-| Workflow « Analyse historique » (telemesure-zone-euro) | Le 1er de chaque mois, 5 h | Mise à jour des fondamentaux des 263 valeurs suivies, utilisés pour juger les bonnes affaires |
-| Script veille.py (GitHub Actions) | Chaque jour ouvré, 17 h 45 (18 h 45 l'été) | Mesures chiffrées, rapport dans rapports/derniere.md, alertes Telegram seulement s'il y a quelque chose |
-| Claude (tâche planifiée) | Chaque jour ouvré, vers 20 h | Note quotidienne dans notes/, envoyée sur Telegram : marchés, signaux, verdict, lignes individuelles |
-| Claude (tâche planifiée) | Le vendredi le plus proche du 5, le matin | Revue mensuelle : répartition du versement, éventuel changement de cible |
+| Claude (tâche planifiée) | Chaque jour ouvré, vers 20 h 15 | Note quotidienne (dans l'application Claude, copie dans notes/) : marchés, paliers, lignes individuelles, repérage et analyse des bonnes affaires, journal des avis |
+| Claude (tâche planifiée) | Le premier vendredi non férié du mois, à 7 h 45 | Revue mensuelle : répartition du patrimoine, versement, témoin et journal des avis, éventuel changement de cible |
 | Daniel | À chaque décision | Exécution des ordres, saisie dans l'onglet Saisie |
