@@ -1,8 +1,8 @@
 # =============================================================================
 #  CIBLES ET SEUILS CHIFFRES DE LA STRATEGIE
 # =============================================================================
-#  Lu par la page « Mes valeurs » (index.html) et par le script quotidien
-#  veille.py. Le texte complet de la strategie est dans regles.md.
+#  Lu par la page « Mes valeurs » (index.html) et par Claude (veille.py retire
+#  le 03/12/2026). Le texte complet de la strategie est dans regles.md.
 #  Format : nom = valeur   (virgule ou point decimal ; # = commentaire)
 #  A ne modifier qu une fois par an, ou par la revue mensuelle si une regle
 #  de regles.md l autorise.
@@ -43,7 +43,7 @@ uc_av_alerte_decembre = 0.31 # alerte en decembre si la part d UC passe sous ce 
 plafond_pea      = 150000
 alerte_plafond_pea = 0.90
 
-# --- Bonnes affaires (filtre du script)
+# --- Bonnes affaires (criteres appliques par Claude, regles.md §5)
 ba_baisse_min    = 0.25   # baisse depuis le plus haut 6 mois
 ba_delai_jours   = 30     # jours ecoules depuis le dernier choc (-10 % en 5 seances)
 ba_dette_ebitda_max = 2.5
@@ -54,7 +54,7 @@ ba_rentabilite_min = 0.10 # rentabilite des capitaux propres
 ligne_mouvement_jour = 0.08
 
 # --- Versement mensuel
-jour_versement   = 5    # versement le vendredi le plus proche du 5 (entre le 2 et le 8)
+jour_versement   = 5    # n est plus utilise : versement le premier vendredi non ferie du mois (03/12/2026)
 montant_versement = 1000
 # Reservoirs (regles.md §4) : cibles Europe et emergents a atteindre en
 # horizon_mois versements a partir de decembre 2026 (soit fin 2031)
