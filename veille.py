@@ -370,11 +370,104 @@ def bilan_journal(monde):
 
 
 # ----------------------------------------------------------------------------
+#  Temoin de la poche bonnes affaires (regles.md §5)
+# ----------------------------------------------------------------------------
+TEMOIN_SEUIL = -0.10     # fermeture de la poche si elle fait 10 points de moins que WPEA
+TEMOIN_FENETRE = 1095    # 3 ans glissants, en jours
+
+
+def temoin_poche(lignes_indiv):
+    """Compare la poche d actions individuelles a un portefeuille temoin qui
+    aurait achete (ou vendu) le meme montant de WPEA aux memes dates.
+
+    lignes_indiv : supports individuels [dict(nom, cle, env)] ; la poche compte
+    les lignes hors PEG (Airbus du PEG est de l actionnariat salarie, montre a
+    part). Mouvements lus dans apports.csv (les lignes sans prix sont ignorees ;
+    les ancrages du 16/06/2026 valent achat a la valeur du jour).
+    Fenetre : 3 ans glissants. Les mouvements anterieurs au debut de la fenetre
+    sont remplaces par la valeur de la ligne a cette date, le temoin partant du
+    meme montant.
+    Renvoie (lignes du rapport, ecart de la poche en fraction, debut de mesure)."""
+    debut_fenetre = AUJ - datetime.timedelta(days=TEMOIN_FENETRE)
+    noms = dict((s["nom"], s) for s in lignes_indiv)
+    flux = {}
+    with open("apports.csv", encoding="utf-8-sig") as f:
+        for brut in f:
+            l = brut.strip()
+            if not l or l.startswith("#"):
+                continue
+            c = l.split(";")
+            if len(c) < 4 or c[1].strip() not in noms:
+                continue
+            q, p = pat.nombre_fr(c[2]), pat.nombre_fr(c[3])
+            if q is None or p is None:
+                continue
+            try:
+                d = datetime.date.fromisoformat(c[0].strip())
+            except ValueError:
+                continue
+            flux.setdefault(c[1].strip(), []).append((d, q, p))
+    r = ["## Temoin de la poche bonnes affaires (contre WPEA, 3 ans glissants)"]
+    if not flux:
+        return r + ["- Aucun achat d action individuelle dans apports.csv."], None, None
+    monde = serie_yahoo(SYM_MONDE, "5y")
+    if not monde:
+        return r + ["- Serie WPEA indisponible : temoin non calcule."], None, None
+    tot = dict(reel=0.0, tem=0.0, base=0.0)
+    debut_mesure = None
+    for nom, mv in sorted(flux.items()):
+        s = noms[nom]
+        pts = serie_yahoo(s["cle"], "5y")
+        if not pts:
+            r.append("- %s : cours indisponible" % nom)
+            continue
+        mv.sort()
+        qte, tem, base = 0.0, 0.0, 0.0   # parts reelles, parts de WPEA du temoin, capital engage
+        anciens = [m for m in mv if m[0] <= debut_fenetre]
+        if anciens:
+            qte = sum(m[1] for m in anciens)
+            v0 = qte * (_cours_au(pts, debut_fenetre) or anciens[-1][2])
+            tem = v0 / _cours_au(monde, debut_fenetre)
+            base = v0
+            debut = debut_fenetre
+        else:
+            debut = mv[0][0]
+        for d, q, p in mv:
+            if d <= debut_fenetre:
+                continue
+            m = _cours_au(monde, d) or monde[-1][1]
+            qte += q
+            tem += q * p / m
+            if q > 0:
+                base += q * p
+        v_reel, v_tem = qte * pts[-1][1], tem * monde[-1][1]
+        if base <= 0:
+            continue
+        ecart = (v_reel - v_tem) / base
+        r.append("- %s (%s) : %s, temoin WPEA %s, ecart %s depuis le %s%s"
+                 % (nom, s["env"], eur(v_reel), eur(v_tem), pts_txt(ecart),
+                    debut.strftime("%d/%m/%Y"), " (hors poche)" if s["env"] == "PEG" else ""))
+        if s["env"] != "PEG":
+            tot["reel"] += v_reel
+            tot["tem"] += v_tem
+            tot["base"] += base
+            debut_mesure = min(debut_mesure or debut, debut)
+    if tot["base"] <= 0:
+        return r, None, None
+    ecart = (tot["reel"] - tot["tem"]) / tot["base"]
+    r.insert(1, "- Poche (hors PEG) : %s, temoin WPEA %s, ecart %s sur %s engages, depuis le %s "
+                "(fermeture si ecart sous %s sur 3 ans glissants)"
+             % (eur(tot["reel"]), eur(tot["tem"]), pts_txt(ecart), eur(tot["base"]),
+                debut_mesure.strftime("%d/%m/%Y"), pts_txt(TEMOIN_SEUIL)))
+    return r, ecart, debut_mesure
+
+
+# ----------------------------------------------------------------------------
 #  Historique des signaux
 # ----------------------------------------------------------------------------
 CHAMPS = ["date", "part_actions", "cible", "palier", "baisse_monde", "part_em",
           "uc_av", "sig_em", "inflation", "nb_candidats", "inflation_mois",
-          "inflation_src"]
+          "inflation_src", "temoin"]
 
 
 def lire_historique():
@@ -601,6 +694,28 @@ def main():
             alertes.append("%s pese %s du patrimoine (plafond %s)."
                            % (l["nom"], pc(poids), pc(cib["ligne_individuelle_max"])))
 
+    # Temoin de la poche (regles.md §5) : alerte le jour ou l ecart passe sous le
+    # seuil, puis a chaque jour de versement tant qu il y reste.
+    temoin_txt, temoin_ecart = [], None
+    try:
+        supports_indiv = [dict(nom=s["nom"], cle=s["cle"], env=s["enveloppe"]) for s in pat.SUPPORTS
+                          if s["source"] == "yahoo" and s["actions"] >= 1.0
+                          and not s["nom"].upper().startswith("ETF")]
+        temoin_txt, temoin_ecart, temoin_debut = temoin_poche(supports_indiv)
+    except Exception as e:
+        ko.append("temoin de la poche bonnes affaires non calcule (%s)" % e)
+    if temoin_ecart is not None and temoin_ecart <= TEMOIN_SEUIL:
+        hier = veille.get("temoin") or ""
+        passage = not hier or float(hier) > TEMOIN_SEUIL
+        if passage or est_jour_versement(cib):
+            trois_ans = (AUJ - temoin_debut).days >= TEMOIN_FENETRE
+            alertes.append("Temoin : la poche bonnes affaires fait %s de moins que WPEA. %s (regles §5)."
+                           % (pts_txt(-temoin_ecart).lstrip("+"),
+                              "Sur 3 ans glissants : fermer la poche et reverser dans le coeur"
+                              if trois_ans else
+                              "Mesure depuis le %s, moins de 3 ans : pas encore de fermeture, a examiner"
+                              % temoin_debut.strftime("%d/%m/%Y")))
+
     # --- 5. Bonnes affaires
     cand, sans_fiche = [], 0
     try:
@@ -654,7 +769,8 @@ def main():
         part_em="%.4f" % part_em, uc_av="%.4f" % uc_av, sig_em=sig_em,
         inflation="" if infl is None else "%.2f" % infl, nb_candidats=len(cand),
         inflation_mois=inf["mois"] if infl is not None else "",
-        inflation_src="" if infl is None else ("direct" if inf["direct"] else "repris")))
+        inflation_src="" if infl is None else ("direct" if inf["direct"] else "repris"),
+        temoin="" if temoin_ecart is None else "%.4f" % temoin_ecart))
 
     # --- Rapport
     env_tot = {}
@@ -701,6 +817,9 @@ def main():
     r.append("## Lignes individuelles (%s de la poche actions)" % pc(poids_indiv))
     r += lignes_txt or ["- Aucune."]
     r.append("")
+    if temoin_txt:
+        r += temoin_txt
+        r.append("")
     r.append("## Bonnes affaires candidates (%d)" % len(cand))
     if cand:
         for c in cand[:15]:
