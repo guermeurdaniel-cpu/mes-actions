@@ -1,6 +1,6 @@
 # Veille du 03/12/2026
 
-Cours du 03/12/2026. Calcule le 03/12/2026 a 20:14 (heure de Paris).
+Cours du 03/12/2026. Calcule le 03/12/2026 a 20:35 (heure de Paris).
 
 ## Alertes
 - Aucune.
@@ -50,10 +50,11 @@ Cours du 03/12/2026. Calcule le 03/12/2026 a 20:14 (heure de Paris).
 
 ## Journal des avis (bonnes affaires)
 - Moyenne des avis « acheter » (1) : ecart au MSCI World -0,2 points
-- Moyenne des avis « attendre » (1) : ecart au MSCI World +0,7 points
+- Moyenne des avis « attendre » (2) : ecart au MSCI World +0,3 points
 - Moyenne des avis « eviter » (3) : ecart au MSCI World +1,8 points
 - 2026-12-02 Hermès : acheter ; depuis +0,1 %, MSCI World +0,3 %, ecart -0,2 points (1 jours)
 - 2026-12-02 Melexis : attendre ; depuis +1,0 %, MSCI World +0,3 %, ecart +0,7 points (1 jours)
 - 2026-12-02 Schneider Electric : eviter ; depuis +2,1 %, MSCI World +0,3 %, ecart +1,8 points (1 jours)
 - 2026-12-02 Equasens : eviter ; depuis -0,2 %, MSCI World +0,3 %, ecart -0,5 points (1 jours)
 - 2026-12-02 Wavestone : eviter ; depuis +4,4 %, MSCI World +0,3 %, ecart +4,1 points (1 jours)
+- 2026-12-03 Hermès : attendre ; depuis +0,0 %, MSCI World +0,0 %, ecart +0,0 points (0 jours)
