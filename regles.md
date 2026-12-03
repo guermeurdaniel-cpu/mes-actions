@@ -1,7 +1,8 @@
 # Règles de la stratégie de placement
 
 Version du 21 novembre 2026, modifiée le 23 novembre 2026 (§2, §4, §8 :
-contraintes du boost BoursoVie) et le 3 décembre 2026 (§3, §4, §5, §6 : PAEEM
+contraintes du boost BoursoVie) et le 3 décembre 2026 (§1, §4, §8, §10 : versement
+le vendredi le plus proche du 5 ; §3, §4, §5, §6 : PAEEM
 remplace PAASI, matières premières abandonnées, grille d'analyse et journal des
 avis pour les bonnes affaires, témoin calculé par le script ; décisions de
 Daniel). Document de référence commun au script quotidien
@@ -13,7 +14,10 @@ valeurs » et le script.
 ## 1. Principes
 
 - Horizon : retraite vers 2042, environ 16 ans. Pas de besoin de revenu.
-- Versement d'environ **1 000 € par mois, le 5 du mois**.
+- Versement d'environ **1 000 € par mois, le vendredi le plus proche du 5**
+  (le seul vendredi entre le 2 et le 8 du mois ; décidé le 03/12/2026, à la
+  place du 5 fixe). Si ce vendredi est férié en bourse, les ordres passent le
+  jour ouvré suivant.
 - Le cœur est indiciel (MSCI World). Les actions individuelles restent une
   petite poche encadrée.
 - Aucune décision sous le coup de l'émotion : toute décision applique une
@@ -75,7 +79,7 @@ Mesurés sur l'ETF MSCI World du PEA (WPEA) depuis son plus haut sur un an :
 - **Matières premières : aucune exposition.** Décidé le 03/12/2026 : ni
   ligne ni signal (prime faible hors période d'inflation, signal tardif).
 
-## 4. Versement mensuel (le 5)
+## 4. Versement mensuel (vendredi le plus proche du 5)
 
 Le versement remplit des **réservoirs** sur un horizon de **5 ans** (60
 versements, de décembre 2026 à fin 2031), avec une modulation mensuelle selon
@@ -209,10 +213,10 @@ déclenche une analyse de la ligne par Claude le soir même.
     de 30 % d'unités de compte.
   - Sous 32 % : la part d'unités de compte des versements augmente (jusqu'à
     100 %) pour revenir dans la zone.
-- **Revue du 5 février** : saisir dans apports.csv les intérêts du fonds euros
+- **Revue de février** : saisir dans apports.csv les intérêts du fonds euros
   et le boost crédités fin janvier (prix 0), puis recalculer la part d'unités
   de compte.
-- **Revue du 5 décembre** : calculer la part d'unités de compte prévue au
+- **Revue de décembre** : calculer la part d'unités de compte prévue au
   31 décembre, en supposant une baisse de 10 % des unités de compte actions.
   Sous 31 % : arbitrage du fonds euros vers Amundi Euro Liquidity avant le
   20 décembre.
@@ -239,5 +243,5 @@ déclenche une analyse de la ligne par Claude le soir même.
 | Workflow « Analyse historique » (telemesure-zone-euro) | Le 1er de chaque mois, 5 h | Mise à jour des fondamentaux des 263 valeurs suivies, utilisés pour juger les bonnes affaires |
 | Script veille.py (GitHub Actions) | Chaque jour ouvré, 17 h 45 (18 h 45 l'été) | Mesures chiffrées, rapport dans rapports/derniere.md, alertes Telegram seulement s'il y a quelque chose |
 | Claude (tâche planifiée) | Chaque jour ouvré, vers 20 h | Note quotidienne dans notes/, envoyée sur Telegram : marchés, signaux, verdict, lignes individuelles |
-| Claude (tâche planifiée) | Le 5 de chaque mois, le matin | Revue mensuelle : répartition du versement, éventuel changement de cible |
+| Claude (tâche planifiée) | Le vendredi le plus proche du 5, le matin | Revue mensuelle : répartition du versement, éventuel changement de cible |
 | Daniel | À chaque décision | Exécution des ordres, saisie dans l'onglet Saisie |
