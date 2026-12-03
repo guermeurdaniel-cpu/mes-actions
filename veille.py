@@ -542,12 +542,10 @@ def tableau_achetables(cand):
 
 
 def est_jour_versement(cib):
-    """Le 5 du mois, ou le premier jour ouvre suivant si le 5 tombe un week-end."""
+    """Le vendredi le plus proche du 5 du mois, soit le seul vendredi entre le 2
+    et le 8 (decide le 03/12/2026, a la place du 5 fixe)."""
     j = int(cib["jour_versement"])
-    d = AUJ.replace(day=j)
-    while d.weekday() >= 5:
-        d += datetime.timedelta(days=1)
-    return AUJ == d
+    return AUJ.weekday() == 4 and abs(AUJ.day - j) <= 3
 
 
 def lancement_du_soir():
