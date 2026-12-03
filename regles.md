@@ -4,8 +4,9 @@ Version du 21 novembre 2026, modifiée le 23 novembre 2026 (§2, §4, §8 :
 contraintes du boost BoursoVie) et le 3 décembre 2026 (§1, §4, §8, §10 : versement
 le premier vendredi non férié du mois ; §3, §4, §5, §6 : PAEEM remplace PAASI,
 matières premières abandonnées, grille d'analyse, journal des avis et témoin
-pour les bonnes affaires ; §5, §6, §10 : plus de script veille.py ni de
-Telegram, l'analyse est faite par Claude ; décisions de Daniel). Document de
+pour les bonnes affaires ; §5, §6, §10 : plus de script veille.py ni de note
+sur Telegram, l'analyse est faite par Claude ; l'alerte de bande de 3 % reste
+sur Telegram ; décisions de Daniel). Document de
 référence des analyses de Claude. Il ne se modifie qu'une fois par an, ou
 lors d'une revue mensuelle quand une règle ci-dessous l'autorise. Les valeurs
 chiffrées sont dans **cibles.txt**, lu aussi par la page « Mes valeurs ».
@@ -242,4 +243,5 @@ déclenche une analyse de la ligne par Claude le soir même.
 |---|---|---|
 | Claude (tâche planifiée) | Chaque jour ouvré, vers 20 h 15 | Note quotidienne (dans l'application Claude, copie dans notes/) : marchés, paliers, lignes individuelles, repérage et analyse des bonnes affaires, journal des avis |
 | Claude (tâche planifiée) | Le premier vendredi non férié du mois, à 7 h 45 | Revue mensuelle : répartition du patrimoine, versement, témoin et journal des avis, éventuel changement de cible |
+| Alerte de bande (Worker Cloudflare alerte-asml) | Toutes les 5 minutes en séance | Message Telegram si une valeur cotée de supports.txt bouge de plus de 3 % par rapport à la clôture de la veille ; conservée par décision du 03/12/2026 |
 | Daniel | À chaque décision | Exécution des ordres, saisie dans l'onglet Saisie |
