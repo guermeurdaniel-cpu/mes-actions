@@ -14,9 +14,11 @@ Ce que le script mesure :
      l assurance vie, le cumul des versements PEA ;
   4. les lignes individuelles : poids, mouvement du jour ;
   5. la liste des « bonnes affaires » candidates (univers de telemesure-zone-euro) ;
-  6. les signaux de fond : inflation zone euro, tendance des matieres premieres,
-     ecart emergents / monde, euro-dollar ;
-  7. le rappel du versement mensuel.
+  6. les signaux de fond : ecart emergents / monde, euro-dollar, et l inflation
+     zone euro a titre d information (matieres premieres abandonnees le 03/12/2026) ;
+  7. le rappel du versement mensuel ;
+  8. le journal des avis sur les bonnes affaires (suivi/journal-avis.csv) :
+     performance de chaque valeur depuis l avis, comparee au MSCI World.
 
 Ce qu il ecrit :
   rapports/derniere.md              le rapport du jour (lu par Claude chaque soir)
@@ -55,7 +57,8 @@ CHART = "https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range={rng}&int
 # janvier 2026 (passage a la nomenclature ECOICOP 2 et entree de la Bulgarie),
 # Eurostat ne met plus a jour prc_hicp_manr (arrete a 2025-12) ni la BCE son jeu
 # ICP. Le script lisait ces series figees et voyait l inflation "perimee" depuis
-# des mois, ce qui eteignait a tort le signal matieres premieres.
+# des mois. Depuis le 03/12/2026 (matieres premieres abandonnees), l inflation
+# n est plus qu une information du rapport.
 # Sources essayees dans l ordre ; on garde le mois le plus recent. Les deux
 # anciennes restent en dernier recours, sans risque : elles sont figees en 2025.
 EUROSTAT_API = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/"
@@ -70,8 +73,11 @@ SOURCES_INFLATION = [
 # Retard normal : le chiffre du mois M sort (estimation rapide) vers le 1er du
 # mois M+1. Au-dela de 2 mois d ecart, la donnee est perimee : la source est cassee.
 INFLATION_RETARD_MAX = 2
-SYM_MONDE, SYM_EM, SYM_MP, SYM_CHANGE = "WPEA.PA", "PAASI.PA", "EXXY.DE", "EURUSD=X"
+# Emergents : PAEEM (emergents larges, environ 24 pays) remplace PAASI (Asie
+# emergente seule) le 03/12/2026, comme ETF de reference et de versement.
+SYM_MONDE, SYM_EM, SYM_CHANGE = "WPEA.PA", "PAEEM.PA", "EURUSD=X"
 SYM_EU = "PCEU.PA"
+JOURNAL_AVIS = os.path.join("suivi", "journal-avis.csv")
 PERSISTANCE = 20   # jours de bourse pour qu un signal de fond soit "confirme"
 
 
@@ -146,8 +152,7 @@ def inflation_zone_euro(hist):
       direct                -> True si lu aujourd hui a une source a jour ;
       pannes                -> liste des sources en echec ou figees, pour le rapport.
     Si aucune source n est a jour, reprend le dernier chiffre de signaux.csv
-    tant qu il n est pas perime : une panne passagere d Eurostat ou de la BCE ne
-    doit pas eteindre le signal matieres premieres."""
+    tant qu il n est pas perime."""
     trouves, pannes = [], []
     for nom, url in SOURCES_INFLATION:
         try:
@@ -305,16 +310,70 @@ def candidats(cib):
         out.append(dict(tk=a["tk"], nom=a["name"], baisse=baisse, jours=jours, choc=choc.isoformat(),
                         delai_ok=jours >= cib["ba_delai_jours"],
                         lev=lev, marge=marge, roe=roe, pf=a.get("pf"),
-                        per=per, per_att=per_att, rdt=rdt))
+                        per=per, per_att=per_att, rdt=rdt, prix=prix))
     out.sort(key=lambda c: -c["baisse"])
     return out, sans_fiche
+
+
+# ----------------------------------------------------------------------------
+#  Journal des avis sur les bonnes affaires (regles.md §5)
+# ----------------------------------------------------------------------------
+def _cours_au(pts, jour):
+    """Premier cours a la date donnee ou apres (None si aucun)."""
+    for d, v in pts:
+        if d >= jour:
+            return v
+    return None
+
+
+def bilan_journal(monde):
+    """Section du rapport : pour chaque avis note par Claude dans
+    suivi/journal-avis.csv (date;valeur;ticker;avis;cours;catalyseur), la
+    performance de la valeur depuis l avis et celle du MSCI World (WPEA) sur la
+    meme periode, puis la moyenne de l ecart par type d avis. Un avis « acheter »
+    est utile si la valeur bat le MSCI World ; un avis « eviter » si elle fait
+    moins bien. Bilan a lire a la revue mensuelle, sans conclusion avant 12 mois."""
+    r = ["## Journal des avis (bonnes affaires)"]
+    if not os.path.exists(JOURNAL_AVIS):
+        return r + ["- Journal vide."]
+    try:
+        with open(JOURNAL_AVIS, encoding="utf-8") as f:
+            avis = [a for a in csv.DictReader(f, delimiter=";") if a.get("date") and a.get("ticker")]
+    except Exception as e:
+        return r + ["- Journal illisible (%s)." % e]
+    if not avis:
+        return r + ["- Journal vide."]
+    monde_long = serie_yahoo(SYM_MONDE, "2y") or monde
+    series, ecarts, lignes = {}, {}, []
+    for a in avis:
+        tk = a["ticker"].strip()
+        if tk not in series:
+            series[tk] = serie_yahoo(tk, "2y")
+        try:
+            jour = datetime.date.fromisoformat(a["date"].strip())
+        except ValueError:
+            continue
+        pts = series[tk]
+        v0, m0 = _cours_au(pts, jour), _cours_au(monde_long, jour)
+        if not pts or not v0 or not m0 or not monde_long:
+            lignes.append("- %s %s (%s) : cours indisponible" % (a["date"], a.get("valeur", tk), a.get("avis", "")))
+            continue
+        pv, pm = pts[-1][1] / v0 - 1, monde_long[-1][1] / m0 - 1
+        nature = (a.get("avis") or "").strip().lower().split(" ")[0]
+        ecarts.setdefault(nature, []).append(pv - pm)
+        lignes.append("- %s %s : %s ; depuis %s, MSCI World %s, ecart %s (%d jours)"
+                      % (a["date"], a.get("valeur", tk), a.get("avis", ""), pc(pv, True), pc(pm, True),
+                         pts_txt(pv - pm), (AUJ - jour).days))
+    moyennes = ["- Moyenne des avis « %s » (%d) : ecart au MSCI World %s"
+                % (nature, len(e), pts_txt(sum(e) / len(e))) for nature, e in sorted(ecarts.items())]
+    return r + moyennes + lignes[-20:]   # les 20 avis les plus recents
 
 
 # ----------------------------------------------------------------------------
 #  Historique des signaux
 # ----------------------------------------------------------------------------
 CHAMPS = ["date", "part_actions", "cible", "palier", "baisse_monde", "part_em",
-          "uc_av", "sig_mp", "sig_em", "inflation", "nb_candidats", "inflation_mois",
+          "uc_av", "sig_em", "inflation", "nb_candidats", "inflation_mois",
           "inflation_src"]
 
 
@@ -450,7 +509,7 @@ def main():
 
     # --- Series de reference
     series = {}
-    for sym in (SYM_MONDE, SYM_EM, SYM_MP, SYM_CHANGE, SYM_EU):
+    for sym in (SYM_MONDE, SYM_EM, SYM_CHANGE, SYM_EU):
         series[sym] = serie_yahoo(sym, "1y")
 
     # --- Fraicheur des cours : la derniere seance de WPEA doit etre celle du jour.
@@ -502,10 +561,10 @@ def main():
     part_em = em / actions if actions else 0
     # Comme pour l Europe : un retard sur la cible se rattrape par les versements et
     # figure dans le rapport ; alerte seulement si la cible est depassee de plus de
-    # la bande (il faut alors reduire PAASI dans les versements).
+    # la bande (il faut alors reduire PAEEM dans les versements).
     if part_em > cib["emergents"] + cib["emergents_bande"]:
         alertes.append("Emergents a %s de la poche actions, au-dessus de la cible %s : "
-                       "reduire la part de PAASI dans les versements." % (pc(part_em), pc(cib["emergents"])))
+                       "reduire la part de PAEEM dans les versements." % (pc(part_em), pc(cib["emergents"])))
     eu_tot = sum(l["valeur"] * l["actions"] * l["geo"].get("euro", 0) for l in lignes)
     part_eu_tot = eu_tot / actions if actions else 0
     eu = sum(l["valeur"] for l in lignes if l["cle"] == "PCEU.PA")
@@ -568,38 +627,15 @@ def main():
                   f, ensure_ascii=False, indent=1)
 
     # --- 6. Signaux de fond
+    # Inflation : information seulement. Une panne de source est signalee dans le
+    # rapport, sans alerte Telegram (elle ne commande plus aucune decision).
     inf = inflation_zone_euro(hist)
     infl = inf["valeur"]
-    mp = series[SYM_MP]
-    mp6, mp12 = perf(mp, 126), perf(mp, 250)
-    if infl is not None:
-        sig_mp = int(infl > 3.0 and (mp6 or 0) > 0 and (mp12 or 0) > 0)
-        sig_mp_reporte = False
-    else:
-        # Inflation inconnue : on ne remet pas le compteur a zero sur une panne de
-        # source, on reporte l etat de la veille (et on le dit dans le rapport).
-        prec = hist[-1].get("sig_mp") if hist else "0"
-        sig_mp = 1 if prec == "1" and (mp6 or 0) > 0 and (mp12 or 0) > 0 else 0
-        sig_mp_reporte = True
-    if not inf["direct"]:
-        # Panne de source : alerte le premier jour (la veille etait lue en direct),
-        # puis chaque lundi tant qu elle dure, pour ne pas saturer Telegram.
-        premier_jour = bool(hist and hist[-1].get("inflation_src") == "direct")
-        if premier_jour or AUJ.weekday() == 0:
-            alertes.append("Inflation zone euro : aucune source a jour (%s). %s Verifier "
-                           "SOURCES_INFLATION dans veille.py."
-                           % ("; ".join(inf["pannes"]) or "rien de lisible",
-                              "Chiffre repris : %s %%, %s." % (("%.1f" % infl).replace(".", ","), inf["source"])
-                              if infl is not None else "Signal matieres premieres reporte de la veille."))
     em12, monde12 = perf(series[SYM_EM], 250), perf(monde, 250)
     ecart_em = (em12 - monde12) if (em12 is not None and monde12 is not None) else None
     sig_em = 0 if ecart_em is None else (1 if ecart_em > 0.10 else (-1 if ecart_em < -0.10 else 0))
     chg6 = perf(series[SYM_CHANGE], 126)
-    n_mp = jours_consecutifs(hist, "sig_mp", sig_mp)
     n_em = jours_consecutifs(hist, "sig_em", sig_em)
-    if sig_mp and n_mp == PERSISTANCE:
-        alertes.append("Signal matieres premieres allume depuis %d seances : a examiner a la "
-                       "prochaine revue mensuelle (palier de 5 points au plus)." % n_mp)
     if sig_em and n_em == PERSISTANCE:
         alertes.append("Signal emergents (%s) allume depuis %d seances : a examiner a la "
                        "prochaine revue mensuelle." % ("surperformance" if sig_em > 0 else "sous-performance", n_em))
@@ -607,15 +643,15 @@ def main():
     # --- 7. Versement
     if est_jour_versement(cib):
         alertes.append("Jour de versement (%s). Repartition par defaut : WPEA %d, PCEU %d, "
-                       "PAASI %d, defensif %d - ajustee par la revue mensuelle de Claude."
+                       "PAEEM %d, defensif %d - ajustee par la revue mensuelle de Claude."
                        % (eur(cib["montant_versement"]), cib["versement_wpea"], cib["versement_pceu"],
-                          cib["versement_paasi"], cib["versement_defensif"]))
+                          cib["versement_paeem"], cib["versement_defensif"]))
 
     # --- Historique
     ecrire_historique(hist, dict(
         date=JOUR, part_actions="%.4f" % part_act, cible="%.2f" % cible, palier=palier,
         baisse_monde="" if baisse_monde is None else "%.4f" % baisse_monde,
-        part_em="%.4f" % part_em, uc_av="%.4f" % uc_av, sig_mp=sig_mp, sig_em=sig_em,
+        part_em="%.4f" % part_em, uc_av="%.4f" % uc_av, sig_em=sig_em,
         inflation="" if infl is None else "%.2f" % infl, nb_candidats=len(cand),
         inflation_mois=inf["mois"] if infl is not None else "",
         inflation_src="" if infl is None else ("direct" if inf["direct"] else "repris")))
@@ -648,7 +684,7 @@ def main():
     def sur_un_an(pts):
         return perf(pts, 250) if pts else None
     r.append("- Les trois ETF du versement, ecart au plus haut 1 an / performance 1 an : "
-             "MSCI World (WPEA) %s / %s ; MSCI Europe (PCEU) %s / %s ; Asie emergente (PAASI) %s / %s"
+             "MSCI World (WPEA) %s / %s ; MSCI Europe (PCEU) %s / %s ; Emergents (PAEEM) %s / %s"
              % (pc(depuis_haut(series[SYM_MONDE]), True), pc(sur_un_an(series[SYM_MONDE]), True),
                 pc(depuis_haut(series[SYM_EU]), True), pc(sur_un_an(series[SYM_EU]), True),
                 pc(depuis_haut(series[SYM_EM]), True), pc(sur_un_an(series[SYM_EM]), True)))
@@ -668,9 +704,9 @@ def main():
     r.append("## Bonnes affaires candidates (%d)" % len(cand))
     if cand:
         for c in cand[:15]:
-            r.append("- %s (%s) : %s depuis le plus haut 6 mois ; dernier choc le %s (%d jours) ; "
+            r.append("- %s (%s) : cours %s ; %s depuis le plus haut 6 mois ; dernier choc le %s (%d jours) ; "
                      "%s, marge %s, rentabilite %s ; PER %s, PER attendu %s, dividende %s ; delai %s%s"
-                     % (c["nom"], c["tk"], pc(-c["baisse"], True), c["choc"], c["jours"],
+                     % (c["nom"], c["tk"], per_txt(c["prix"]), pc(-c["baisse"], True), c["choc"], c["jours"],
                         levier_txt(c["lev"]), pc(c["marge"]), pc(c["roe"]),
                         per_txt(c["per"]), per_txt(c["per_att"]), pc(c["rdt"]),
                         "atteint" if c["delai_ok"] else "non atteint",
@@ -683,19 +719,18 @@ def main():
     r.append("")
     r.append("## Signaux de fond")
     if infl is not None:
-        r.append("- Inflation zone euro : %s (%s, %s)" % (("%.1f %%" % infl).replace(".", ","),
+        r.append("- Inflation zone euro (information) : %s (%s, %s)" % (("%.1f %%" % infl).replace(".", ","),
                                                          inf["mois"], inf["source"]))
     else:
         r.append("- Inflation zone euro : n.d. (%s)" % (("derniere donnee %s, perimee" % inf["mois"])
                                                        if inf["mois"] else "aucune source lisible"))
     if inf["pannes"]:
         r.append("- Sources d inflation en defaut : %s" % "; ".join(inf["pannes"]))
-    r.append("- Matieres premieres (EXXY.DE) : 6 mois %s, 12 mois %s -> signal %s (%d seances sur %d)%s"
-             % (pc(mp6, True), pc(mp12, True), "allume" if sig_mp else "eteint", n_mp, PERSISTANCE,
-                " ; inflation inconnue, etat de la veille reporte" if sig_mp_reporte else ""))
-    r.append("- Emergents moins monde, 12 mois : %s -> signal %s (%d seances)"
+    r.append("- Emergents (PAEEM) moins monde, 12 mois : %s -> signal %s (%d seances)"
              % (pc(ecart_em, True), {1: "surperformance", -1: "sous-performance", 0: "neutre"}[sig_em], n_em))
     r.append("- Euro / dollar, 6 mois : %s" % pc(chg6, True))
+    r.append("")
+    r += bilan_journal(series[SYM_MONDE])
     if ko:
         r.append("")
         r.append("## Donnees manquantes")
