@@ -2,8 +2,8 @@
 
 Version du 21 novembre 2026, modifiée le 23 novembre 2026 (§2, §4, §8 :
 contraintes du boost BoursoVie) et le 3 décembre 2026 (§1, §4, §8, §10 : versement
-le premier vendredi non férié du mois ; §3, §4, §5, §6 : PAEEM remplace PAASI,
-matières premières abandonnées, grille d'analyse, journal des avis et témoin
+le premier vendredi non férié du mois ; §3, §4, §5, §6 : PAASI conservé pour
+les émergents, matières premières abandonnées, grille d'analyse, journal des avis et témoin
 pour les bonnes affaires ; §5, §6, §10 : plus de script veille.py ni de note
 sur Telegram, l'analyse est faite par Claude ; l'alerte de bande de 3 % reste
 sur Telegram ; décisions de Daniel). Document de
@@ -58,13 +58,11 @@ Mesurés sur l'ETF MSCI World du PEA (WPEA) depuis son plus haut sur un an :
 
 ## 3. Poche actions
 
-- **Émergents : 10 % de la poche actions**, via PAEEM (Amundi PEA Emergent
-  ESG Transition, FR0013412020 : environ 24 pays, Asie, Amérique latine,
-  Moyen-Orient, Afrique du Sud). C'est la position neutre : les émergents pèsent
-  environ 11 % du marché mondial (MSCI ACWI). Décidé le 03/12/2026 : PAEEM
-  remplace PAASI (Asie émergente seule, pari régional sans justification) ; les
-  versements vont sur PAEEM et le stock de PAASI est arbitré vers PAEEM dans le
-  PEA (sans impôt), le prix d'achat de PAASI n'entrant pas dans la décision.
+- **Émergents : 10 % de la poche actions**, via PAASI (Amundi PEA Asie
+  Émergente, FR0013412012 : Asie seulement). C'est la position neutre : les
+  émergents pèsent environ 11 % du marché mondial (MSCI ACWI). Décidé le
+  03/12/2026 : on reste sur PAASI pour l'instant ; PAEEM (émergents larges,
+  FR0013412020) reste l'alternative étudiée, à rediscuter en revue.
   Un retard se rattrape par les versements, sans
   alerte ; alerte seulement si la part dépasse la cible de plus de 3 points.
 - **Europe : 30 % de la poche actions, toutes sources confondues** : part
@@ -103,8 +101,8 @@ baisse est déclenché (§2).
    des achats de WPEA (15 %) et les achats d'actions européennes comptent pour
    l'Europe. WPEA reçoit le reste. Recalculée à chaque revue sur les montants
    réels : un mois où un réservoir reçoit plus réduit sa base des mois
-   suivants, et inversement. Bases au 21/11/2026 : PCEU 370 €, émergents 150 €
-   (PAEEM depuis le 03/12/2026, PAASI auparavant), WPEA 130 €.
+   suivants, et inversement. Bases au 21/11/2026 : PCEU 370 €, PAASI 150 €,
+   WPEA 130 €.
 2. **Modulation** : chaque mois, chaque réservoir reçoit **entre 0 et 3 fois
    sa base**, dans la limite des 650 €, selon la baisse depuis le plus haut,
    la valorisation et l'actualité. Exemple : l'Europe perd 15 % pendant que le
@@ -184,7 +182,7 @@ baisse est déclenché (§2).
 
 Il ne déclenche rien seul : il alimente la revue mensuelle.
 
-- **Émergents** : écart de performance PAEEM / WPEA sur 12 mois, mesuré par
+- **Émergents** : écart de performance PAASI / WPEA sur 12 mois, mesuré par
   Claude à chaque revue. Signal allumé au-delà de ±10 points ; le change
   euro/dollar est suivi en complément.
 - Un changement de cible n'est proposé que si le signal reste allumé deux
