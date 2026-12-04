@@ -29,6 +29,18 @@ La revue elle-même est dans notes/AAAA-MM-JJ-revue.md.
 
 ## Revues
 
+### 04/12/2026
+- Écarts après +650 € : Europe 23,0 % de la poche actions (40 121 €), retard
+  12 418 € (-7,0 points) ; PAASI 7,6 % (13 181 €), retard 4 332 € (-2,4 points).
+  Répartition 65,5 % actions, écart +0,5 point, dans la bande.
+- Décision (règles du 03/12/2026, un seul ordre) : PCEU 650 €, fonds euros
+  245 €, Amundi Euro Liquidity 105 € (contrat à 35,2 % d'unités de compte).
+  Aucune bonne affaire : Ipsen, en tête, sans avis ; Hermès passé à attendre.
+- Justification : Europe la plus en retard en euros ; PCEU -0,8 % de son plus
+  haut 1 an (veille du 03/12).
+- Base seule (plan du 21/11) : PCEU 374 €, PAASI 148 €, WPEA 128 €.
+- Exécution : à constater dans apports.csv à la revue de janvier.
+
 (aucune pour l'instant ; première revue le vendredi 4 décembre 2026)
 
 Format d'une entrée :
