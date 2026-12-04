@@ -18,7 +18,8 @@ aussi par la page « Mes valeurs ».
 ## 2. Répartition : 65 % actions, 35 % défensif
 
 - Sur tout le patrimoine : PEG, PEA, assurance vie et livrets. Le défensif,
-  ce sont le fonds euros, le monétaire et les livrets.
+  ce sont le fonds euros, le monétaire, les livrets et la part obligataire
+  du Label Équilibre (50 % du fonds, comme dans supports.txt).
 - Si l'écart dépasse **5 points**, on corrige d'abord par les versements,
   puis par un arbitrage s'il le faut.
 - C'est la seule règle de répartition : pas de palier de baisse, pas de
