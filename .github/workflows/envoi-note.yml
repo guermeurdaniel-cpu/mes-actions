@@ -12,4 +12,4 @@ jobs:
   retire:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Workflow retire le 03/12/2026 : aucun envoi."
+      - run: echo "Workflow retire le 03/12/2026, aucun envoi."
