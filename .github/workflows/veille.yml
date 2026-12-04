@@ -12,4 +12,4 @@ jobs:
   retire:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Workflow retire le 03/12/2026 : veille.py n est plus lance."
+      - run: echo "Workflow retire le 03/12/2026, veille.py n est plus lance."
