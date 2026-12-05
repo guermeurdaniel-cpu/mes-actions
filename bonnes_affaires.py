@@ -30,8 +30,18 @@ Score de Piotroski : etats financiers annuels (yfinance), en cache dans
 rapports/fscore.json, rafraichis par lots (au plus FSCORE_LOT valeurs par jour,
 les plus anciennes d abord, chaque valeur au moins tous les 30 jours).
 
+Deuxieme liste (05/12/2026, demande de Daniel) : les FORTES BAISSES. Valeurs
+tombees d au moins 25 % depuis leur plus haut sur 6 mois, a la sante financiere
+suffisante pour tenir : flux de tresorerie positif avec dette nette / EBITDA
+sous 2,5 (ou tresorerie nette), ou bien flux de tresorerie negatif accepte si
+la tresorerie couvre au moins 2 ans de consommation. Capitalisation d au moins
+300 M EUR. Pas de score : liste triee par ampleur de la baisse. Claude verifie
+ensuite si la baisse a une cause propre a l entreprise (piege) ou non
+(occasion possible, comme Genfit en septembre 2026). Aucune regle de placement
+associee pour l instant : simple liste de candidates.
+
 Ecrit :
-  rapports/bonnes-affaires.md    classement du jour (lu par Claude le soir)
+  rapports/bonnes-affaires.md    classement du jour et liste des fortes baisses (lu par Claude le soir)
   rapports/bonnes-affaires.csv   toutes les valeurs notees
   rapports/fscore.json           cache des scores de Piotroski
 Aucun message Telegram.
@@ -57,6 +67,11 @@ TENDANCE_PCT_MIN = 30          # tendance hors des 30 % les plus faibles
 FSCORE_LOT = 90                # valeurs dont on rafraichit le score par jour (univers complet en 3 jours)
 FSCORE_VALIDITE = 30           # jours
 TOP = 10
+FB_BAISSE_MIN = 0.25           # fortes baisses : au moins 25 % sous le plus haut 6 mois
+FB_CAPI_MIN = 3e8              # capitalisation d au moins 300 M EUR
+FB_TRESO_ANS = 2.0             # FCF negatif accepte si la tresorerie couvre 2 ans
+FB_CHOC = -0.10                # choc : baisse d au moins 10 % en 5 seances
+FB_TOP = 15
 LIGNES_DETENUES = {"ASML.AS": "ASML", "AI.PA": "Air Liquide", "GNFT.PA": "Genfit", "AIR.PA": "Airbus"}
 
 
@@ -214,8 +229,22 @@ def mesures_cours(pts):
     rend = [p[i] / p[i - 1] - 1 for i in range(len(p) - 251, len(p))]
     m = sum(rend) / len(rend)
     vol = math.sqrt(sum((x - m) ** 2 for x in rend) / (len(rend) - 1) * 252)
+    # fortes baisses : plus haut et plus bas sur 6 mois, dernier choc
+    d6 = [d for d, _ in pts[-126:]]
+    p6 = p[-126:]
+    i_bas = min(range(len(p6)), key=lambda i: p6[i])
+    choc_date, choc = None, None
+    for i in range(len(p) - 1, len(p) - 126, -1):
+        r5 = p[i] / p[i - 5] - 1
+        if r5 <= FB_CHOC:
+            choc_date, choc = pts[i][0], r5
+            break
     return dict(cours=p[-1], date=pts[-1][0].isoformat(), mom=mom, ecart_haut=p[-1] / haut - 1,
-                perf6m=p[-1] / p[-127] - 1, mm200=p[-1] / (sum(p[-200:]) / 200) - 1, vol=vol)
+                perf6m=p[-1] / p[-127] - 1, mm200=p[-1] / (sum(p[-200:]) / 200) - 1, vol=vol,
+                ecart_haut6=p[-1] / max(p6) - 1, perf1m=p[-1] / p[-22] - 1,
+                seances_depuis_bas=len(p6) - 1 - i_bas, date_bas=d6[i_bas].isoformat(),
+                choc=choc, choc_date=choc_date.isoformat() if choc_date else None,
+                seances_depuis_choc=(len(p) - 1 - [d for d, _ in pts].index(choc_date)) if choc_date else None)
 
 
 def rang_pct(valeurs):
@@ -278,6 +307,42 @@ def noter(lignes, cib):
     return lignes
 
 
+def sante_fortes_baisses(l):
+    """(acceptee, libelle) : sante financiere suffisante pour la liste des fortes baisses."""
+    fcf, cash, dette, lev = l.get("fcf"), l.get("cash"), l.get("dette"), l.get("levier")
+    if fcf is None:
+        return False, "FCF inconnu"
+    if fcf > 0:
+        if lev is not None and lev < 2.5:
+            return True, "FCF positif, dette/EBITDA %s" % nb(lev)
+        if cash is not None and dette is not None and cash >= dette:
+            return True, "FCF positif, tresorerie nette"
+        return False, "dette"
+    if cash and cash >= FB_TRESO_ANS * (-fcf):
+        ans = cash / -fcf
+        return True, "FCF negatif, tresorerie %s de consommation" % ("plus de 10 ans" if ans > 10 else nb(ans) + " ans")
+    return False, "tresorerie < %s ans" % nb(FB_TRESO_ANS, "%.0f")
+
+
+def fortes_baisses(lignes):
+    """Valeurs a au moins 25 % sous leur plus haut 6 mois, saines, triees par baisse."""
+    out, ecartees = [], 0
+    for l in lignes:
+        if l.get("ecart_haut6") is None or l["ecart_haut6"] > -FB_BAISSE_MIN:
+            continue
+        if l.get("capi") is None or l["capi"] < FB_CAPI_MIN:
+            ecartees += 1
+            continue
+        ok, lib = sante_fortes_baisses(l)
+        if not ok:
+            ecartees += 1
+            continue
+        l["sante"] = lib
+        out.append(l)
+    out.sort(key=lambda l: l["ecart_haut6"])
+    return out, ecartees
+
+
 # ----------------------------------------------------------------------------
 #  Affichage
 # ----------------------------------------------------------------------------
@@ -331,6 +396,24 @@ def rapport(lignes, n_univers, n_sans_cours, date_fond, n_fs):
         r.append("- %s : score %s, rang %d sur %d ; Piotroski %s/9 ; 12-1 mois %s ; %s"
                  % (nom, nb(l["score"], "%.0f"), rangs[tk], len(notees), nb(l.get("fscore"), "%.0f"),
                     pc(l.get("mom")), "passe les filtres" if l["eligible"] else "ecartee : " + l["motifs"]))
+    r.append("")
+    fb, fb_ecartees = fortes_baisses(lignes)
+    r.append("## Deuxieme liste : fortes baisses (a verifier : baisse sans nouvelle propre a l entreprise ?)")
+    r.append("Au moins %s sous le plus haut 6 mois ; capitalisation >= 300 M ; FCF positif et dette/EBITDA < 2,5 "
+             "(ou tresorerie nette), ou FCF negatif couvert par 2 ans de tresorerie ; hors banques, assurances, "
+             "foncieres. %d valeurs retenues, %d ecartees (taille ou sante). Choc = baisse d au moins 10 %% en "
+             "5 seances." % (pc(FB_BAISSE_MIN, False), len(fb), fb_ecartees))
+    if not fb:
+        r.append("- Aucune valeur aujourd hui.")
+    for k, l in enumerate(fb[:FB_TOP], 1):
+        choc = ("dernier choc %s le %s (%d seances)" % (pc(l["choc"]), l["choc_date"], l["seances_depuis_choc"])
+                if l.get("choc_date") else "pas de choc sur 6 mois")
+        r.append("- %d. %s (%s) : %s du plus haut 6 mois ; 1 mois %s ; plus bas le %s (%d seances) ; %s ; "
+                 "cours %s ; capitalisation %s Md ; %s ; PER %s ; liste 1 : %s%s"
+                 % (k, l["nom"], l["tk"], pc(l["ecart_haut6"]), pc(l.get("perf1m")), l["date_bas"],
+                    l["seances_depuis_bas"], choc, nb(l["cours"], "%.2f"), nb(l["capi"] / 1e9, "%.2f"), l["sante"],
+                    nb(l.get("per")), "oui" if l.get("eligible") else "non",
+                    " ; ligne detenue" if l["tk"] in LIGNES_DETENUES else ""))
     if n_sans_cours:
         r.append("")
         r.append("## Donnees manquantes")
@@ -370,7 +453,7 @@ def main():
         capi, fcf, ebitda = fi.get("marketCap"), fi.get("freeCashflow"), fi.get("ebitda")
         levier = ((fi.get("totalDebt") or 0) - (fi.get("totalCash") or 0)) / ebitda if (ebitda or 0) > 0 else None
         m.update(tk=tk, nom=nom, per=pe if (pe or 0) > 0 else None, ey=(1 / pe) if (pe or 0) > 0 else None,
-                 capi=capi, fcf=fcf, fcfy=(fcf / capi) if (fcf is not None and capi) else None,
+                 capi=capi, fcf=fcf, cash=fi.get("totalCash"), dette=fi.get("totalDebt"), fcfy=(fcf / capi) if (fcf is not None and capi) else None,
                  roe=fi.get("returnOnEquity"), marge=fi.get("operatingMargins"), levier=levier,
                  fscore=num((cache.get(tk) or {}).get("score")))
         lignes.append(m)
@@ -381,7 +464,8 @@ def main():
     with open(os.path.join(DOSSIER, "bonnes-affaires.md"), "w", encoding="utf-8") as f:
         f.write(texte)
     champs = ["tk", "nom", "score", "valeur", "qualite", "tendance", "eligible", "motifs", "cours", "date",
-              "per", "fcfy", "roe", "marge", "levier", "fscore", "mom", "ecart_haut", "perf6m", "mm200", "vol", "capi"]
+              "per", "fcfy", "roe", "marge", "levier", "fscore", "mom", "ecart_haut", "perf6m", "mm200", "vol", "capi",
+              "ecart_haut6", "perf1m", "date_bas", "choc", "choc_date", "sante"]
     with open(os.path.join(DOSSIER, "bonnes-affaires.csv"), "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=champs, delimiter=";", extrasaction="ignore")
         w.writeheader()
