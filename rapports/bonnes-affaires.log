@@ -1,4 +1,4 @@
-Lancement du 2026-12-05T12:27Z
+Lancement du 2026-12-05T12:40Z
   F-score : 0 valeurs rafraichies
 # Bonnes affaires : pre-analyse du 05/12/2026
 
@@ -30,6 +30,24 @@ Score = moyenne des rangs (0 a 100) valeur, qualite, tendance. Filtres : hors ba
 - Air Liquide : score 53, rang 92 sur 221 ; Piotroski 7/9 ; 12-1 mois +32 % ; passe les filtres
 - Genfit : score 41, rang 176 sur 221 ; Piotroski 3/9 ; 12-1 mois +141 % ; ecartee : capitalisation < 1 Md, dette, FCF, marge, ROE, F-score 3
 - Airbus : score 46, rang 149 sur 221 ; Piotroski 8/9 ; 12-1 mois +2 % ; ecartee : marge
+
+## Deuxieme liste : fortes baisses (a verifier : baisse sans nouvelle propre a l entreprise ?)
+Au moins 25 % sous le plus haut 6 mois ; capitalisation >= 300 M ; FCF positif et dette/EBITDA < 2,5 (ou tresorerie nette), ou FCF negatif couvert par 2 ans de tresorerie ; hors banques, assurances, foncieres. 28 valeurs retenues, 13 ecartees (taille ou sante). Choc = baisse d au moins 10 % en 5 seances.
+- 1. Eramet (ERA.PA) : -69 % du plus haut 6 mois ; 1 mois -55 % ; plus bas le 2026-11-23 (9 seances) ; dernier choc -12 % le 2026-11-23 (9 seances) ; cours 17,15 ; capitalisation 0,76 Md ; FCF negatif, tresorerie 4,8 ans de consommation ; PER 12,9 ; liste 1 : non
+- 2. BE Semiconductor (BESI.AS) : -56 % du plus haut 6 mois ; 1 mois +1 % ; plus bas le 2026-11-25 (7 seances) ; dernier choc -14 % le 2026-11-05 (21 seances) ; cours 142,45 ; capitalisation 11,59 Md ; FCF positif, dette/EBITDA -0,6 ; PER 22,4 ; liste 1 : non
+- 3. X-Fab (XFAB.PA) : -54 % du plus haut 6 mois ; 1 mois -1 % ; plus bas le 2026-11-25 (7 seances) ; dernier choc -13 % le 2026-11-25 (7 seances) ; cours 4,68 ; capitalisation 0,63 Md ; FCF negatif, tresorerie plus de 10 ans de consommation ; PER 25,0 ; liste 1 : non
+- 4. Stellantis (STLAP.PA) : -48 % du plus haut 6 mois ; 1 mois -20 % ; plus bas le 2026-11-24 (8 seances) ; dernier choc -11 % le 2026-12-04 (0 seances) ; cours 3,18 ; capitalisation 9,98 Md ; FCF negatif, tresorerie plus de 10 ans de consommation ; PER 8,8 ; liste 1 : non
+- 5. Infineon (IFX.DE) : -45 % du plus haut 6 mois ; 1 mois +2 % ; plus bas le 2026-11-25 (7 seances) ; dernier choc -14 % le 2026-11-26 (6 seances) ; cours 47,03 ; capitalisation 59,02 Md ; FCF positif, dette/EBITDA 1,3 ; PER 11,7 ; liste 1 : non
+- 6. Abivax (ABVX.PA) : -45 % du plus haut 6 mois ; 1 mois -4 % ; plus bas le 2026-11-20 (10 seances) ; dernier choc -14 % le 2026-11-23 (9 seances) ; cours 74,55 ; capitalisation 6,88 Md ; FCF negatif, tresorerie 3,2 ans de consommation ; PER n.d. ; liste 1 : non
+- 7. Nokia (NOKIA.HE) : -43 % du plus haut 6 mois ; 1 mois +7 % ; plus bas le 2026-11-25 (7 seances) ; dernier choc -12 % le 2026-11-20 (10 seances) ; cours 7,35 ; capitalisation 42,24 Md ; FCF positif, dette/EBITDA -0,6 ; PER 17,5 ; liste 1 : non
+- 8. STMicroelectronics (STMPA.PA) : -43 % du plus haut 6 mois ; 1 mois +7 % ; plus bas le 2026-11-25 (7 seances) ; dernier choc -13 % le 2026-11-26 (6 seances) ; cours 39,80 ; capitalisation 35,38 Md ; FCF positif, dette/EBITDA -0,6 ; PER 16,2 ; liste 1 : non
+- 9. Eutelsat (ETL.PA) : -42 % du plus haut 6 mois ; 1 mois -6 % ; plus bas le 2026-10-13 (38 seances) ; dernier choc -10 % le 2026-11-25 (7 seances) ; cours 1,69 ; capitalisation 2,00 Md ; FCF positif, dette/EBITDA 2,5 ; PER n.d. ; liste 1 : non
+- 10. ASM International (ASM.AS) : -41 % du plus haut 6 mois ; 1 mois -0 % ; plus bas le 2026-11-25 (7 seances) ; dernier choc -12 % le 2026-11-26 (6 seances) ; cours 633,00 ; capitalisation 31,27 Md ; FCF positif, dette/EBITDA -1,0 ; PER 18,5 ; liste 1 : oui
+- 11. Soitec (SOI.PA) : -38 % du plus haut 6 mois ; 1 mois +15 % ; plus bas le 2026-11-25 (7 seances) ; dernier choc -17 % le 2026-11-26 (6 seances) ; cours 105,10 ; capitalisation 3,77 Md ; FCF positif, dette/EBITDA -1,5 ; PER 25,0 ; liste 1 : non
+- 12. OPmobility (OPM.PA) : -37 % du plus haut 6 mois ; 1 mois +4 % ; plus bas le 2026-11-20 (10 seances) ; dernier choc -24 % le 2026-10-14 (37 seances) ; cours 9,71 ; capitalisation 1,36 Md ; FCF positif, dette/EBITDA 2,3 ; PER 6,3 ; liste 1 : non
+- 13. Vallourec (VK.PA) : -36 % du plus haut 6 mois ; 1 mois -17 % ; plus bas le 2026-11-25 (7 seances) ; dernier choc -17 % le 2026-11-26 (6 seances) ; cours 15,67 ; capitalisation 4,23 Md ; FCF positif, dette/EBITDA 0,2 ; PER 9,4 ; liste 1 : oui
+- 14. Rheinmetall (RHM.DE) : -34 % du plus haut 6 mois ; 1 mois -5 % ; plus bas le 2026-11-20 (10 seances) ; dernier choc -11 % le 2026-11-17 (13 seances) ; cours 800,20 ; capitalisation 35,76 Md ; FCF positif, dette/EBITDA 1,2 ; PER 16,4 ; liste 1 : non
+- 15. Melexis (MELE.BR) : -33 % du plus haut 6 mois ; 1 mois +8 % ; plus bas le 2026-11-25 (7 seances) ; dernier choc -10 % le 2026-10-19 (34 seances) ; cours 56,55 ; capitalisation 2,23 Md ; FCF positif, dette/EBITDA 1,0 ; PER 14,8 ; liste 1 : non
 
 ## Donnees manquantes
 - 1 valeurs sans historique de cours suffisant (moins d un an).
