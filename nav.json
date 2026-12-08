@@ -3,52 +3,52 @@
     "isin": "QS0009080175",
     "label": "Actions Internationales ESR",
     "category": "PEG",
-    "value": 40.27,
+    "value": 39.79,
     "currency": "EUR",
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "status": "ok"
   },
   "QS0009080746": {
     "isin": "QS0009080746",
     "label": "Label Equilibre ESR",
     "category": "PEG",
-    "value": 324.07,
+    "value": 322.83,
     "currency": "EUR",
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "status": "ok"
   },
   "QS0009080720": {
     "isin": "QS0009080720",
     "label": "Label Monetaire ESR",
     "category": "PEG",
-    "value": 1322.9626,
+    "value": 1323.0583,
     "currency": "EUR",
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "status": "ok"
   },
   "FR0011408798": {
     "isin": "FR0011408798",
     "label": "Amundi Euro Liquidity",
     "category": "AV",
-    "value": 11029.5839,
+    "value": 11030.4715,
     "currency": "EUR",
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "status": "ok"
   },
   "FR0010149120": {
     "isin": "FR0010149120",
     "label": "Carmignac Securite",
     "category": "AV",
-    "value": 1922.69,
+    "value": 1924.59,
     "currency": "EUR",
-    "date": "2026-12-03",
+    "date": "2026-12-04",
     "status": "ok"
   },
   "FR001400HHQ5": {
     "isin": "FR001400HHQ5",
     "label": "ODDO Global Target 2029",
     "category": "AV",
-    "value": 110.62,
+    "value": 110.64,
     "currency": "EUR",
     "date": "2026-12-01",
     "status": "ok"
