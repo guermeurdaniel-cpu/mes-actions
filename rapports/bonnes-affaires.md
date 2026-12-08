@@ -1,6 +1,6 @@
-# Bonnes affaires : pre-analyse du 05/12/2026
+# Bonnes affaires : pre-analyse du 08/12/2026
 
-Univers 263 valeurs PEA ; 221 notees ; 39 passent tous les filtres. Fondamentaux du 2026-12-01 ; score de Piotroski connu pour 218 valeurs. Cours Yahoo du 2026-12-04.
+Univers 263 valeurs PEA ; 221 notees ; 39 passent tous les filtres. Fondamentaux du 2026-12-01 ; score de Piotroski connu pour 218 valeurs. Cours Yahoo du 2026-12-07.
 
 Score = moyenne des rangs (0 a 100) valeur, qualite, tendance. Filtres : hors banques, assurances, foncieres ; capitalisation >= 1 Md ; dette nette/EBITDA < 2,5 ; FCF > 0 ; marge et ROE > 10 % ; Piotroski >= 6/9 ; tendance 12-1 hors des 30 % les plus faibles.
 
@@ -30,7 +30,7 @@ Score = moyenne des rangs (0 a 100) valeur, qualite, tendance. Filtres : hors ba
 - Airbus : score 46, rang 149 sur 221 ; Piotroski 8/9 ; 12-1 mois +2 % ; ecartee : marge
 
 ## Deuxieme liste : fortes baisses (a verifier : baisse sans nouvelle propre a l entreprise ?)
-Au moins 25 % sous le plus haut 6 mois ; capitalisation >= 300 M ; FCF positif et dette/EBITDA < 2,5 (ou tresorerie nette), ou FCF negatif couvert par 2 ans de tresorerie ; hors banques, assurances, foncieres. 28 valeurs retenues, 13 ecartees (taille ou sante). Choc = baisse d au moins 10 % en 5 seances.
+Au moins 25 % sous le plus haut 6 mois ; capitalisation >= 300 M ; FCF positif et dette/EBITDA < 2,5 (ou tresorerie nette), ou FCF negatif couvert par 2 ans de tresorerie ; hors banques, assurances, foncieres. 29 valeurs retenues, 13 ecartees (taille ou sante). Choc = baisse d au moins 10 % en 5 seances.
 - 1. Eramet (ERA.PA) : -69 % du plus haut 6 mois ; 1 mois -55 % ; plus bas le 2026-11-23 (9 seances) ; dernier choc -12 % le 2026-11-23 (9 seances) ; cours 17,15 ; capitalisation 0,76 Md ; FCF negatif, tresorerie 4,8 ans de consommation ; PER 12,9 ; liste 1 : non
 - 2. BE Semiconductor (BESI.AS) : -56 % du plus haut 6 mois ; 1 mois +1 % ; plus bas le 2026-11-25 (7 seances) ; dernier choc -14 % le 2026-11-05 (21 seances) ; cours 142,45 ; capitalisation 11,59 Md ; FCF positif, dette/EBITDA -0,6 ; PER 22,4 ; liste 1 : non
 - 3. X-Fab (XFAB.PA) : -54 % du plus haut 6 mois ; 1 mois -1 % ; plus bas le 2026-11-25 (7 seances) ; dernier choc -13 % le 2026-11-25 (7 seances) ; cours 4,68 ; capitalisation 0,63 Md ; FCF negatif, tresorerie plus de 10 ans de consommation ; PER 25,0 ; liste 1 : non
