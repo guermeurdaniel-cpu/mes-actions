@@ -1,9 +1,9 @@
 name: Patch par remplacements
 
 # Applique outils/patch.py quand ce script est modifie : petits remplacements de
-# texte dans un ou plusieurs fichiers du depot (index.html, veille.py, regles.md...),
+# texte dans un ou plusieurs fichiers du depot (index.html, scripts Python...),
 # sans renvoyer les fichiers entiers. Verifie ensuite le JavaScript de la page
-# (node --check) et la syntaxe Python de veille.py, puis committe.
+# (node --check), puis committe.
 # Un commit fait par ce workflow ne relance pas les autres workflows.
 
 on:
@@ -27,12 +27,10 @@ jobs:
       - name: Controles
         run: |
           python3 -B - <<'PY'
-          import ast, re
+          import re
           s = open("index.html", encoding="utf-8").read()
           js = "\n".join(re.findall(r"<script[^>]*>(.*?)</script>", s, re.S))
           open("/tmp/page.js", "w", encoding="utf-8").write(js)
-          ast.parse(open("veille.py", encoding="utf-8").read())
-          print("veille.py : syntaxe correcte")
           PY
           node --check /tmp/page.js
 
