@@ -4,7 +4,8 @@ Version simplifiée du 3 décembre 2026, décidée par Daniel (remplace la versi
 du 21 novembre 2026 ; l'ancienne reste dans l'historique Git). Document de
 référence des analyses de Claude. Il ne se modifie qu'à une revue mensuelle,
 avec l'accord de Daniel. Les valeurs chiffrées sont dans **cibles.txt**, lu
-aussi par la page « Mes valeurs ».
+aussi par la page « Mes valeurs ». Modifié le 18 décembre 2026 avec l'accord
+de Daniel (§5 : pas de vente sous le prix d'achat sur le seul classement).
 
 ## 1. Principes
 
@@ -98,8 +99,15 @@ noté dans suivi/journal-avis.csv.
 - **Revue de chaque ligne 12 mois après l'achat** : on garde si elle passe
   toujours les filtres et reste dans la moitié haute du classement ; sinon on
   vend (sans impôt dans le PEA) et l'argent revient au versement suivant.
+- **Sous le prix d'achat, pas de vente sur le seul classement** (ajout du
+  18 décembre 2026) : si la ligne passe toujours tous les filtres mais est
+  sortie de la moitié haute du classement alors que son cours est sous son
+  prix d'achat, on la garde et on refait la revue 6 mois plus tard, avec les
+  mêmes règles.
 - Vente avant 12 mois seulement si la société ne passe plus les filtres de
   dette ou de flux de trésorerie, ou si son Piotroski tombe à 3 ou moins.
+  Ces ventes sur alerte de fond, comme celles d'une ligne qui ne passe plus
+  les filtres à la revue, s'appliquent même sous le prix d'achat.
 - Lignes déjà détenues avant cette stratégie : ASML (conviction, monopole de
   la lithographie EUV), Air Liquide (valeur de fond), Genfit (seule ligne
   spéculative, pas de renforcement) et Airbus (actionnariat salarié du PEG).
