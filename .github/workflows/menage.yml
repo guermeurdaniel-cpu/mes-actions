@@ -1,0 +1,46 @@
+name: Menage du 18/12/2026 (usage unique)
+
+# Supprime en un seul commit les fichiers de l'ancien systeme de notes et de
+# veille, devenus inutiles le 18/12/2026 (decision de Daniel). Tout reste
+# recuperable dans l'historique Git. Ce workflow peut etre supprime ensuite
+# depuis l'interface web de GitHub (le jeton des workflows ne peut pas
+# supprimer de fichier dans .github/workflows).
+
+on:
+  push:
+    branches: [ main ]
+    paths: [ '.github/workflows/menage.yml' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  menage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Suppression
+        run: |
+          git rm -r -q --ignore-unmatch \
+            regles.md \
+            suivi/plan-versements.md \
+            notes \
+            veille.py \
+            rapports/derniere.md \
+            rapports/demande.txt \
+            rapports/signaux.csv \
+            rapports/candidats.json
+          git rm -q --ignore-unmatch rapports/veille-*.md
+          git status --short
+
+      - name: Commit
+        run: |
+          git config user.name "menage-bot"
+          git config user.email "menage-bot@users.noreply.github.com"
+          git commit -m "menage du 18/12/2026 : fichiers de l'ancien systeme de notes supprimes" || exit 0
+          for i in 1 2 3; do
+            git pull --rebase && git push && break
+            sleep 10
+          done
