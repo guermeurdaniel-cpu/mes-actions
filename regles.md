@@ -5,7 +5,8 @@ du 21 novembre 2026 ; l'ancienne reste dans l'historique Git). Document de
 référence des analyses de Claude. Il ne se modifie qu'à une revue mensuelle,
 avec l'accord de Daniel. Les valeurs chiffrées sont dans **cibles.txt**, lu
 aussi par la page « Mes valeurs ». Modifié le 18 décembre 2026 avec l'accord
-de Daniel (§5 : pas de vente sous le prix d'achat sur le seul classement).
+de Daniel (§5 : pas de vente sous le prix d'achat sur le seul classement ;
+cas d'invalidation des lignes anciennes et règle de prix d'Airbus).
 
 ## 1. Principes
 
@@ -108,11 +109,26 @@ noté dans suivi/journal-avis.csv.
   dette ou de flux de trésorerie, ou si son Piotroski tombe à 3 ou moins.
   Ces ventes sur alerte de fond, comme celles d'une ligne qui ne passe plus
   les filtres à la revue, s'appliquent même sous le prix d'achat.
-- Lignes déjà détenues avant cette stratégie : ASML (conviction, monopole de
-  la lithographie EUV), Air Liquide (valeur de fond), Genfit (seule ligne
-  spéculative, pas de renforcement) et Airbus (actionnariat salarié du PEG).
-  Elles suivent leur thèse : on sort si elle est invalidée, jamais sur une
-  simple variation de cours.
+- Lignes déjà détenues avant cette stratégie : elles suivent leur thèse. On
+  sort si elle est invalidée par un fait sur l'entreprise, jamais sur une
+  simple variation de cours, sauf la règle de prix d'Airbus. Thèses et cas
+  d'invalidation (18 décembre 2026) :
+  - **ASML** (PEA) : conviction, monopole de la lithographie EUV. Invalidée
+    si un concurrent livre une machine EUV qui fonctionne en production, ou
+    si une interdiction durable lui ferme un marché majeur et casse sa
+    croissance sur plusieurs années.
+  - **Air Liquide** (PEA) : valeur de fond, croissance régulière. Invalidée
+    par une baisse durable des marges, un endettement qui dérape après une
+    grosse acquisition, ou la perte de sa régularité de croissance sur
+    plusieurs années.
+  - **Genfit** (PEA) : seule ligne spéculative, pas de renforcement.
+    Invalidée par l'échec de l'essai clinique principal, l'abandon du
+    programme qui porte la valeur, ou une trésorerie épuisée avec une
+    augmentation de capital très diluante.
+  - **Airbus** (PEG, actionnariat salarié) : règle de prix, par exception.
+    Dès que le cours de clôture atteint **224,76 €** (prix d'achat de
+    204,33 € + 10 %), toute la ligne bascule vers Actions Internationales
+    ESR dans le PEG (basculement possible à tout moment).
 
 ### Contrôle
 
